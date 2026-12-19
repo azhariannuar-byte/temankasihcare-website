@@ -1,15 +1,32 @@
-TEMAN KASIH CARE SERVICES — WEBSITE V1
+TEMAN KASIH CARE SERVICES — COMPANY WEBSITE PROTOTYPE
+Version: 1.0 prototype
+Positioning: Malaysian software company developing practical digital applications.
+Tagline: By Malaysians, For Malaysians.
 
-Files:
-- index.html: bilingual support request page connected to the dedicated Cloudflare Worker.
-- privacy.html: bilingual Privacy Notice draft from the previously reviewed version.
+PAGES
+- index.html: Company homepage
+- about.html: About the company
+- products.html: Product catalogue and pricing
+- mykalori.html: Reused MyKalori landing page
+- faq.html: Frequently asked questions
+- contact.html: Existing support request page, preserved from supplied archive
+- privacy.html: Existing Privacy Notice page, preserved from supplied archive
+- terms.html: New company-level Terms & Conditions draft
+- disclaimer.html: New general Disclaimer draft
 
-IMPORTANT BEFORE PUBLIC LAUNCH
-1. The support form posts to https://temankasihcare-support.temankasihcare.workers.dev/api/support.
-2. The Worker sends notifications only to temankasihcare@gmail.com. It does not send customer confirmation emails or store tickets in a ticket database.
-3. Publish the files at the root of temankasihcare.com (and configure www redirect if desired). The Worker CORS allowlist already includes both https://temankasihcare.com and https://www.temankasihcare.com.
-4. Test the form from the published domain using a real submission. Verify the message arrives in Gmail before announcing support as operational.
-5. privacy.html remains a draft. Confirm actual data processors, data location/cross-border handling, retention, access controls, deletion procedure and final legal wording before treating it as a final privacy notice.
-6. No automatic customer acknowledgement is sent.
+PURCHASE LINKS
+No Shopee purchase destination has been supplied. Paid-product purchase buttons are intentionally disabled/marked Coming Soon. Do not replace them until the official product listing URLs are confirmed.
+MyBelanja and MyMessenger are labelled as included with MyKalori under the current bundle offer.
 
-The form fields and topic/product values have been aligned with the deployed Worker validation. The actual send path has not yet been tested because the website is not published.
+IMPORTANT PRE-LAUNCH CHECKS
+1. The existing contact page posts to:
+   https://temankasihcare-support.temankasihcare.workers.dev/api/support
+2. The supplied source README says the Worker sends notifications only to temankasihcare@gmail.com, does not send customer acknowledgements, and does not maintain a ticket database.
+3. Test a real support request from the final published domain and verify delivery before advertising the support form as operational.
+4. The existing privacy.html is preserved, but its operational statements (data processors, location/cross-border handling, retention, security, deletion and response time) must be checked against actual practices before publication.
+5. terms.html and disclaimer.html are working drafts, not legal advice or a legal compliance certification. Obtain Malaysian legal review and confirm actual sales/licensing/refund arrangements before publication.
+6. Review social profile URLs in mykalori.html before launch. Replace placeholders if the official accounts differ.
+7. Test all pages on mobile and desktop; confirm relative links and Cloudflare Pages deployment configuration.
+
+DEPLOYMENT
+Upload the contents of this folder to the Cloudflare Pages project root. Keep the support Worker separate.

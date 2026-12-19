@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyKalori | Teman Kasih Care Services</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-alt: #eef3f0;
+      --text: #13221b;
+      --text-muted: #4b6156;
+      --border: #d5e0da;
+      --primary: #14532d;
+      --primary-hover: #0f3f22;
+      --primary-soft: #dcfce7;
+      --accent: #166534;
+      --shadow: 0 10px 28px rgba(19, 34, 27, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1410;
+      --surface: #131f19;
+      --surface-alt: #1a2921;
+      --text: #edf5f0;
+      --text-muted: #9eb3a8;
+      --border: #25382e;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-soft: rgba(34, 197, 94, 0.14);
+      --accent: #4ade80;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #14532d;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pill-btn.active {
+      color: #07130c;
+    }
+
+    .hero {
+      padding: 56px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #07130c;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .micro-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .preview-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .macro-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .macro-item {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .macro-item strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .macro-item span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meal-sample {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-box p {
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .disclaimer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .grid-3,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="monogram">TK</div>
+        <div class="brand-text">
+          <strong>MyKalori</strong>
+          <span>Teman Kasih Care Services</span>
+        </div>
+      </a>
+
+      <div class="controls">
+        <div class="pill-group" role="group" aria-label="Language switch">
+          <button type="button" class="pill-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="pill-btn" id="lang-bm" onclick="setLang('bm')">BM</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Theme switch">
+          <button type="button" class="pill-btn active" id="theme-light" onclick="setTheme('light')" data-i18n="dayMode">Day</button>
+          <button type="button" class="pill-btn" id="theme-dark" onclick="setTheme('dark')" data-i18n="darkMode">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge" data-i18n="badge">By Malaysians, For Malaysians</span>
+          <h1 data-i18n="heroTitle">Track local Malaysian meals in seconds with AI photo scan.</h1>
+          <p data-i18n="heroDesc">
+            Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.
+          </p>
+          <div class="cta-row">
+            <span class="btn btn-primary" aria-disabled="true" title="Official purchase listing is being prepared" data-i18n="ctaPrimary">Purchase Link Coming Soon</span>
+            <span class="btn btn-secondary" aria-disabled="true" title="App access details will be provided with the official product offer" data-i18n="ctaSecondary">App Access Details After Purchase</span>
+          </div>
+          <div class="micro-note" data-i18n="microNote">
+            No heavy installation needed. Add directly to your iPhone or Android Home Screen.
+          </div>
+        </div>
+
+        <div class="preview-card" aria-label="MyKalori interface preview">
+          <div class="preview-top">
+            <span class="preview-title">MyKalori v2.68</span>
+            <span class="preview-tag" data-i18n="previewTag">TKC License Active</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="previewBalLabel">Today remaining balance</div>
+            <div class="stat-value">1,320 kcal</div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-item">
+              <strong>34g</strong>
+              <span>Protein</span>
+            </div>
+            <div class="macro-item">
+              <strong>58g</strong>
+              <span data-i18n="carbsLabel">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <strong>18g</strong>
+              <span data-i18n="fatLabel">Fat</span>
+            </div>
+          </div>
+          <div class="meal-sample">
+            <span>Nasi Lemak Ayam Goreng</span>
+            <strong>580 kcal</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-i18n="featTitle">Designed for practical daily tracking</h2>
+        <p data-i18n="featSub">Simple controls built around Malaysian eating habits and realistic targets.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="f1Title">Snap Meal AI Recognition</h3>
+          <p data-i18n="f1Desc">Take one clear photo of your plate and drink or type the dish name to estimate calories, protein, carbs, and fat.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2Title">KKM & WHO Guidance</h3>
+          <p data-i18n="f2Desc">Compare your daily macro balance against KKM (RNI Malaysia) and WHO general reference ranges alongside water intake.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3Title">4 Week Weight Forecast</h3>
+          <p data-i18n="f3Desc">Set your body profile using Mifflin St Jeor targets, log workouts and weekly weigh ins, and export a clean PDF progress report.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-i18n="howTitle">How activation works</h2>
+        <p data-i18n="howSub">Fast setup in three straightforward steps.</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="s1Title">Order on Shopee</h3>
+          <p data-i18n="s1Desc">Purchase your MyKalori access pass at TemanKasihCareServices on Shopee and leave your email in Message for Seller.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="s2Title">Receive Your Access Key</h3>
+          <p data-i18n="s2Desc">We email your official MyKalori link and unique one time TKC access key directly to your inbox.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="s3Title">Add to Home Screen</h3>
+          <p data-i18n="s3Desc">Open in Safari or Chrome, activate your key on your primary browser, and tap Add to Home Screen for app style access.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-i18n="storyTitle">Why we built MyKalori</h2>
+      </div>
+      <div class="story-box">
+        <p data-i18n="storyP1">
+          MyKalori started from a personal health journey. After losing weight from 105 kg to 72 kg and climbing Malaysia G7 peaks and Mount Kinabalu, a major spine operation in 2024 required rebuilding strength step by step from a wheelchair back to Everest Base Camp.
+        </p>
+        <p data-i18n="storyP2">
+          Through every phase of recovery and training, consistent kalori control with normal Malaysian food made the biggest difference. MyKalori was created so fellow Malaysians can track daily meals honestly without complicated menus or heavy apps.
+        </p>
+      </div>
+
+      <div class="disclaimer" data-i18n="disclaimer">
+        Health Disclaimer: AI calorie and nutrition estimates are for general wellness tracking only and do not constitute medical advice. Consult a qualified healthcare professional for personalized dietary guidance.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>TEMAN KASIH CARE SERVICES</strong> (SSM: AS0517732-W)<br />
+        <span data-i18n="footerSupport">After-sales support: support@temankasihcare.com</span>
+      </div>
+      <div class="footer-links">
+        <a href="products.html">All Products</a>
+        <a href="privacy.html">Privacy Notice</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="contact.html" data-i18n="contactLink">Contact Us</a>
+      </div>
+    </div>
+  <div style="text-align:center;padding:10px 0 18px"><a href="index.html" style="color:var(--primary);font-weight:700">Teman Kasih Care — Company Website</a> · <a href="contact.html" style="color:var(--primary);font-weight:700">Contact Us</a></div></footer>
+
+  <script>
+    const copy = {
+      en: {
+        dayMode: "Day",
+        darkMode: "Dark",
+        badge: "By Malaysians, For Malaysians",
+        heroTitle: "Track local Malaysian meals in seconds with AI photo scan.",
+        heroDesc: "Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.",
+        ctaPrimary: "Purchase Link Coming Soon",
+        ctaSecondary: "App Access Details After Purchase",
+        microNote: "No heavy installation needed. Add directly to your iPhone or Android Home Screen.",
+        previewTag: "TKC License Active",
+        previewBalLabel: "Today remaining balance",
+        carbsLabel: "Carbs",
+        fatLabel: "Fat",
+        featTitle: "Designed for practical daily tracking",
+        featSub: "Simple controls built around Malaysian eating habits and realistic targets.",
+        f1Title: "Snap Meal AI Recognition",
+        f1Desc: "Take one clear photo of your plate and drink or type the dish name to estimate calories, protein, carbs, and fat.",
+        f2Title: "KKM & WHO Guidance",
+        f2Desc: "Compare your daily macro balance against KKM (RNI Malaysia) and WHO general reference ranges alongside water intake.",
+        f3Title: "4 Week Weight Forecast",
+        f3Desc: "Set your body profile using Mifflin St Jeor targets, log workouts and weekly weigh ins, and export a clean PDF progress report.",
+        howTitle: "How activation works",
+        howSub: "Fast setup in three straightforward steps.",
+        s1Title: "Order on Shopee",
+        s1Desc: "Purchase your MyKalori access pass at TemanKasihCareServices on Shopee and leave your email in Message for Seller.",
+        s2Title: "Receive Your Access Key",
+        s2Desc: "We email your official MyKalori link and unique one time TKC access key directly to your inbox.",
+        s3Title: "Add to Home Screen",
+        s3Desc: "Open in Safari or Chrome, activate your key on your primary browser, and tap Add to Home Screen for app style access.",
+        storyTitle: "Why we built MyKalori",
+        storyP1: "MyKalori started from a personal health journey. After losing weight from 105 kg to 72 kg and climbing Malaysia G7 peaks and Mount Kinabalu, a major spine operation in 2024 required rebuilding strength step by step from a wheelchair back to Everest Base Camp.",
+        storyP2: "Through every phase of recovery and training, consistent kalori control with normal Malaysian food made the biggest difference. MyKalori was created so fellow Malaysians can track daily meals honestly without complicated menus or heavy apps.",
+        disclaimer: "Health Disclaimer: AI calorie and nutrition estimates are for general wellness tracking only and do not constitute medical advice. Consult a qualified healthcare professional for personalized dietary guidance.",
+        footerSupport: "After-sales support: support@temankasihcare.com",
+        contactLink: "Contact Us"
+      },
+      bm: {
+        dayMode: "Siang",
+        darkMode: "Gelap",
+        badge: "Dari rakyat Malaysia untuk rakyat Malaysia",
+        heroTitle: "Rekod makanan harian Malaysia dalam beberapa saat dengan imbasan foto AI.",
+        heroDesc: "Direka khas untuk hidangan harian tempatan dari nasi lemak hingga kuih muih. Web app ringan dengan anggaran kalori dan makro segera, panduan rujukan KKM, serta ramalan berat 4 minggu.",
+        ctaPrimary: "Pautan Pembelian Akan Datang",
+        ctaSecondary: "Buka App MyKalori",
+        microNote: "Tidak perlu pasang app berat. Terus simpan menggunakan Add to Home Screen di iPhone atau Android.",
+        previewTag: "Lesen TKC Aktif",
+        previewBalLabel: "Baki kalori hari ini",
+        carbsLabel: "Karbohidrat",
+        fatLabel: "Lemak",
+        featTitle: "Direka supaya padan dengan rutin harian",
+        featSub: "Paparan ringkas mengikut cara pemakanan rakyat Malaysia dan sasaran yang realistik.",
+        f1Title: "Imbas Foto Makanan dengan AI",
+        f1Desc: "Ambil satu gambar pinggan dan minuman anda atau taip nama hidangan untuk mengira anggaran kalori, protein, karbohidrat dan lemak.",
+        f2Title: "Panduan Rujukan KKM & WHO",
+        f2Desc: "Bandingkan imbangan makro harian anda dengan julat rujukan KKM (RNI Malaysia) dan WHO bersama rekod air minuman.",
+        f3Title: "Ramalan Berat 4 Minggu",
+        f3Desc: "Tetapkan profil badan menggunakan sasaran Mifflin St Jeor, rekod aktiviti serta berat mingguan, dan eksport laporan kemajuan PDF.",
+        howTitle: "Cara pengaktifan berfungsi",
+        howSub: "Pemasangan pantas dalam tiga langkah mudah.",
+        s1Title: "Buat Pesanan di Shopee",
+        s1Desc: "Beli pas akses MyKalori di kedai TemanKasihCareServices di Shopee dan tinggalkan alamat emel anda pada ruangan Message for Seller.",
+        s2Title: "Terima Kunci Akses Anda",
+        s2Desc: "Kami akan menghantar pautan rasmi MyKalori bersama kunci akses unik TKC sekali guna terus ke emel anda.",
+        s3Title: "Simpan ke Home Screen",
+        s3Desc: "Buka pautan dalam Safari atau Chrome, aktifkan kunci pada browser utama anda, dan tekan Add to Home Screen untuk akses pantas.",
+        storyTitle: "Kenapa kami bina MyKalori",
+        storyP1: "MyKalori bermula daripada perjalanan kesihatan peribadi. Selepas menurunkan berat badan daripada 105 kg kepada 72 kg serta menawan puncak G7 Malaysia dan Gunung Kinabalu, satu operation tulang belakang pada tahun 2024 menuntut proses rehab langkah demi langkah daripada kerusi roda hingga kembali ke Everest Base Camp.",
+        storyP2: "Sepanjang fasa pemulihan dan latihan, kalori control yang konsisten menggunakan makanan biasa di Malaysia memberi kesan paling besar. MyKalori dibina supaya rakyat Malaysia dapat memantau hidangan harian dengan mudah tanpa menu rumit atau app berat.",
+        disclaimer: "Penafian Kesihatan: Anggaran kalori dan nutrisi AI adalah untuk tujuan pemantauan kesejahteraan umum sahaja dan bukan nasihat perubatan. Sila rujuk pakar kesihatan bertauliah untuk panduan pemakanan peribadi.",
+        footerSupport: "Sokongan selepas jualan: temankasihcare@gmail.com",
+        contactLink: "Hubungi Kami"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.getElementById("lang-bm").classList.toggle("active", lang === "bm");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (copy[lang][key]) {
+          el.textContent = copy[lang][key];
+        }
+      });
+
+      localStorage.setItem("tkc_site_lang", lang);
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("theme-light").classList.toggle("active", theme === "light");
+      document.getElementById("theme-dark").classList.toggle("active", theme === "dark");
+      localStorage.setItem("tkc_site_theme", theme);
+    }
+
+    (function init() {
+      const savedLang = localStorage.getItem("tkc_site_lang") || "en";
+      const savedTheme = localStorage.getItem("tkc_site_theme") || "light";
+      setTheme(savedTheme);
+      setLang(savedLang);
+    })();
+  </script>
+</body>
+</html>
