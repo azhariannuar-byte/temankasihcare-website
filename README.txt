@@ -30,3 +30,12 @@ IMPORTANT PRE-LAUNCH CHECKS
 
 DEPLOYMENT
 Upload the contents of this folder to the Cloudflare Pages project root. Keep the support Worker separate.
+
+
+VERSION 2 UPDATE
+- Added the supplied official Teman Kasih Care logo as temankasihcare-logo.png.
+- Added favicon.png.
+- Added EN | BM segmented language control to the main company pages.
+- Language choice is remembered in localStorage as tkc-language.
+- Contact page and Privacy Notice source files were left unchanged to preserve their existing bilingual behaviour and support/privacy content.
+- Terms and Disclaimer are still working drafts; confirm the previously approved final wording before treating them as legally final.
