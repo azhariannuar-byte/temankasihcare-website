@@ -439,6 +439,10 @@
         padding-top: 36px;
       }
     }
+    .menu-btn{border:1px solid var(--border);background:var(--surface);color:var(--primary);border-radius:12px;padding:9px 12px;font:700 13px inherit;cursor:pointer}
+    .product-menu{display:none;max-width:1160px;margin:0 auto;padding:0 20px 14px;gap:18px;flex-wrap:wrap}
+    .product-menu.open{display:flex}.product-menu a{color:var(--text);text-decoration:none;font-weight:700;font-size:13px}
+    @media(max-width:650px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 0}.controls{gap:5px}.pill-btn{padding:7px 9px!important}.brand-text strong{font-size:14px}.brand-text span{font-size:10px}.menu-btn{padding:8px 10px}.product-menu{flex-direction:column;gap:0}.product-menu a{padding:10px 0;border-top:1px solid var(--border)}}
   </style>
 </head>
 <body>
@@ -453,16 +457,11 @@
       </a>
 
       <div class="controls">
-        <div class="pill-group" role="group" aria-label="Language switch">
-          <button type="button" class="pill-btn active" id="lang-en" onclick="setLang('en')">EN</button>
-          <button type="button" class="pill-btn" id="lang-bm" onclick="setLang('bm')">BM</button>
-        </div>
-
-        <div class="pill-group" role="group" aria-label="Theme switch">
-          <button type="button" class="pill-btn active" id="theme-light" onclick="setTheme('light')" data-i18n="dayMode">Day</button>
-          <button type="button" class="pill-btn" id="theme-dark" onclick="setTheme('dark')" data-i18n="darkMode">Dark</button>
-        </div>
+        <div class="pill-group" role="group" aria-label="Language switch"><button type="button" class="pill-btn active" id="lang-en" onclick="setLang('en')">EN</button><button type="button" class="pill-btn" id="lang-bm" onclick="setLang('bm')">BM</button></div>
+        <div class="pill-group" role="group" aria-label="Theme switch"><button type="button" class="pill-btn active" id="theme-light" onclick="setTheme('light')" data-i18n="dayMode">Day</button><button type="button" class="pill-btn" id="theme-dark" onclick="setTheme('dark')" data-i18n="darkMode">Dark</button></div>
+        <button type="button" class="menu-btn" id="product-menu-toggle" aria-expanded="false" aria-controls="product-menu">Menu</button>
       </div>
+      <nav class="product-menu" id="product-menu"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a></nav>
     </div>
   </header>
 
@@ -683,23 +682,26 @@
         }
       });
 
-      localStorage.setItem("tkc_site_lang", lang);
+      try { localStorage.setItem("tkc-language", lang); localStorage.setItem("tkc_site_lang", lang); } catch(e) {}
     }
 
     function setTheme(theme) {
+      theme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("theme-light").classList.toggle("active", theme === "light");
       document.getElementById("theme-dark").classList.toggle("active", theme === "dark");
-      localStorage.setItem("tkc_site_theme", theme);
+      try { localStorage.setItem("tkc_site_theme", theme); } catch(e) {}
       document.cookie = "tkc_site_theme=" + encodeURIComponent(theme) + "; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.temankasihcare.com; Secure";
     }
 
     (function init() {
-      const savedLang = localStorage.getItem("tkc_site_lang") || "en";
+      const savedLang = localStorage.getItem("tkc-language") || localStorage.getItem("tkc_site_lang") || "en";
       const cookieTheme = document.cookie.split("; ").find(row => row.startsWith("tkc_site_theme="))?.split("=")[1];
       const savedTheme = cookieTheme ? decodeURIComponent(cookieTheme) : (localStorage.getItem("tkc_site_theme") || "light");
       setTheme(savedTheme);
       setLang(savedLang);
+      const menuToggle=document.getElementById("product-menu-toggle"), productMenu=document.getElementById("product-menu");
+      if(menuToggle&&productMenu) menuToggle.addEventListener("click",()=>{const open=productMenu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});
     })();
   </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body>

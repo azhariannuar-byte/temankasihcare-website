@@ -76,3 +76,13 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 [data-theme="dark"] .lang-option{color:#b9c8bf}
 [data-theme="dark"] .lang-option.active{background:#17633c;color:#fff}
 @media(max-width:650px){.nav{flex-wrap:nowrap}.footer-grid{gap:22px}.site-footer a{display:inline-block;margin:5px 12px 5px 0;line-height:1.5}.site-footer .footer-grid>div:nth-child(2),.site-footer .footer-grid>div:nth-child(3){display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px}.site-footer h3{width:100%;margin-bottom:5px}.footer-bottom{display:block}.footer-bottom span{display:block;margin:5px 0}}
+
+/* Mobile swipe cards: horizontal snap scrolling with readable text wrapping */
+.visual-row-three{display:flex;gap:12px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 2px 10px;max-width:100%}
+.visual-row-three .visual-tile{flex:0 0 min(72%,230px);min-width:0;scroll-snap-align:start;overflow-wrap:normal;word-break:normal;hyphens:none;padding:16px}
+.visual-row-three .visual-tile strong{font-size:clamp(16px,2.2vw,19px);line-height:1.35;overflow-wrap:normal;word-break:normal;hyphens:none}
+.visual-row-three .visual-tile span{display:block;font-size:12px;line-height:1.65;overflow-wrap:break-word;word-break:normal}
+.visual-row-three::-webkit-scrollbar{height:5px}.visual-row-three::-webkit-scrollbar-thumb{background:#b8c9bd;border-radius:99px}
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #e2e9e3;background:#f7f9f7;border-radius:999px;flex:0 0 auto}.theme-option{appearance:none;border:0;background:transparent;color:#68766c;border-radius:999px;padding:7px 10px;font:700 11px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer}.theme-option.active{background:#145b39;color:#fff}
+[data-theme="dark"] .theme-switch{background:#17271e;border-color:#344b3d}[data-theme="dark"] .theme-option{color:#b9c8bf}[data-theme="dark"] .theme-option.active{background:#17633c;color:#fff}
+@media(max-width:650px){.visual-row-three{margin-right:-3px}.visual-row-three .visual-tile{flex-basis:78%;padding:15px}.visual-row-three .visual-tile strong{font-size:17px}.visual-row-three .visual-tile span{font-size:12px}}

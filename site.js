@@ -37,9 +37,10 @@
    try{localStorage.setItem('tkc-language',lang);}catch(e){}
  }
  langButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
  function readCookie(name){const m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&')+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;}
  function writeSharedCookie(name,value){let cookie=name+'='+encodeURIComponent(value)+'; Path=/; Max-Age=31536000; SameSite=Lax';if(location.hostname==='temankasihcare.com'||location.hostname.endsWith('.temankasihcare.com'))cookie+='; Domain=.temankasihcare.com; Secure';document.cookie=cookie;}
- function applyTheme(theme){theme=theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',theme);document.body.setAttribute('data-theme',theme);document.querySelectorAll('.theme-option').forEach(b=>{b.classList.toggle('active',b.dataset.theme===theme);b.setAttribute('aria-pressed',String(b.dataset.theme===theme));});try{localStorage.setItem('tkc_site_theme',theme);}catch(e){}writeSharedCookie('tkc_site_theme',theme);}
+ function applyTheme(theme){theme=theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',theme);document.body.setAttribute('data-theme',theme);document.querySelectorAll('.theme-option').forEach(b=>{b.classList.toggle('active',b.dataset.themeChoice===theme);b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme));});try{localStorage.setItem('tkc_site_theme',theme);}catch(e){}writeSharedCookie('tkc_site_theme',theme);}
  let savedLang='en',savedTheme='light';try{savedLang=localStorage.getItem('tkc-language')||'en';savedTheme=localStorage.getItem('tkc_site_theme')||'light';}catch(e){}
  const sharedTheme=readCookie('tkc_site_theme');applyTheme(sharedTheme||savedTheme);setLanguage(savedLang);
 })();
