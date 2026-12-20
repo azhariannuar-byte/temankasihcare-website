@@ -1,5 +1,5 @@
-const CACHE_NAME = "tkc-site-v1.0.0";
-const APP_SHELL = ["./", "./index.html", "./site.css", "./site.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./temankasihcare-logo.png"];
+const CACHE_NAME = "tkc-site-v1.1.0";
+const APP_SHELL = ["./", "./index.html", "./site.css", "./site.js", "./manifest.json", "./about.html", "./products.html", "./mykalori.html", "./faq.html", "./terms.html", "./disclaimer.html", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./temankasihcare-logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

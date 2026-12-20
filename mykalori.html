@@ -80,6 +80,8 @@
       color: var(--text);
     }
 
+    .brand-logo { width:44px; height:44px; object-fit:contain; border-radius:50%; background:#fff; flex:0 0 auto; }
+
     .monogram {
       width: 40px;
       height: 40px;
@@ -443,7 +445,7 @@
   <header>
     <div class="container nav">
       <a href="index.html" class="brand">
-        <div class="monogram">TK</div>
+        <img class="brand-logo" src="temankasihcare-logo.png" alt="Teman Kasih Care logo">
         <div class="brand-text">
           <strong>MyKalori</strong>
           <span>Teman Kasih Care Services</span>
@@ -474,11 +476,11 @@
             Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.
           </p>
           <div class="cta-row">
-            <span class="btn btn-primary" aria-disabled="true" title="Official purchase listing is being prepared" data-i18n="ctaPrimary">Purchase Link Coming Soon</span>
-            <span class="btn btn-secondary" aria-disabled="true" title="App access details will be provided with the official product offer" data-i18n="ctaSecondary">App Access Details After Purchase</span>
+            <a class="btn btn-primary" href="https://mykalori.temankasihcare.com/" target="_blank" rel="noopener" data-i18n="ctaPrimary">Visit MyKalori</a>
+            <a class="btn btn-secondary" href="mailto:support@temankasihcare.com" data-i18n="ctaSecondary">Contact Support</a>
           </div>
           <div class="micro-note" data-i18n="microNote">
-            No heavy installation needed. Add directly to your iPhone or Android Home Screen.
+            No heavy installation needed. Add directly to your iPhone or Android Home Screen. Access details are sent from support@temankasihcare.com after purchase. Please check your spam or junk folder too.
           </div>
         </div>
 
@@ -601,9 +603,9 @@
         badge: "By Malaysians, For Malaysians",
         heroTitle: "Track local Malaysian meals in seconds with AI photo scan.",
         heroDesc: "Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.",
-        ctaPrimary: "Purchase Link Coming Soon",
-        ctaSecondary: "App Access Details After Purchase",
-        microNote: "No heavy installation needed. Add directly to your iPhone or Android Home Screen.",
+        ctaPrimary: "Visit MyKalori",
+        ctaSecondary: "Contact Support",
+        microNote: "No heavy installation needed. Add directly to your iPhone or Android Home Screen. Access details are sent from support@temankasihcare.com after purchase. Please check your spam or junk folder too.",
         previewTag: "TKC License Active",
         previewBalLabel: "Today remaining balance",
         carbsLabel: "Carbs",
@@ -637,9 +639,9 @@
         badge: "Dari rakyat Malaysia untuk rakyat Malaysia",
         heroTitle: "Rekod makanan harian Malaysia dalam beberapa saat dengan imbasan foto AI.",
         heroDesc: "Direka khas untuk hidangan harian tempatan dari nasi lemak hingga kuih muih. Web app ringan dengan anggaran kalori dan makro segera, panduan rujukan KKM, serta ramalan berat 4 minggu.",
-        ctaPrimary: "Pautan Pembelian Akan Datang",
-        ctaSecondary: "Buka App MyKalori",
-        microNote: "Tidak perlu pasang app berat. Terus simpan menggunakan Add to Home Screen di iPhone atau Android.",
+        ctaPrimary: "Lawati MyKalori",
+        ctaSecondary: "Hubungi Sokongan",
+        microNote: "Tidak perlu pasang app berat. Terus simpan menggunakan Add to Home Screen di iPhone atau Android. Maklumat akses akan dihantar daripada support@temankasihcare.com selepas pembelian. Sila semak folder spam atau junk juga.",
         previewTag: "Lesen TKC Aktif",
         previewBalLabel: "Baki kalori hari ini",
         carbsLabel: "Karbohidrat",
@@ -689,11 +691,13 @@
       document.getElementById("theme-light").classList.toggle("active", theme === "light");
       document.getElementById("theme-dark").classList.toggle("active", theme === "dark");
       localStorage.setItem("tkc_site_theme", theme);
+      document.cookie = "tkc_site_theme=" + encodeURIComponent(theme) + "; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.temankasihcare.com; Secure";
     }
 
     (function init() {
       const savedLang = localStorage.getItem("tkc_site_lang") || "en";
-      const savedTheme = localStorage.getItem("tkc_site_theme") || "light";
+      const cookieTheme = document.cookie.split("; ").find(row => row.startsWith("tkc_site_theme="))?.split("=")[1];
+      const savedTheme = cookieTheme ? decodeURIComponent(cookieTheme) : (localStorage.getItem("tkc_site_theme") || "light");
       setTheme(savedTheme);
       setLang(savedLang);
     })();
