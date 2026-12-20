@@ -25,6 +25,13 @@
    document.body.classList.toggle('lang-ms',lang==='ms');
    langButtons.forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
    document.querySelectorAll('[data-en][data-ms]').forEach(el=>{el.textContent=el.dataset[lang];});
+   // Theme controls are buttons, so translate them explicitly (the text-node
+   // translator intentionally skips buttons to avoid changing control labels).
+   document.querySelectorAll('.theme-option[data-theme-choice]').forEach(button=>{
+     button.textContent = lang === 'ms'
+       ? (button.dataset.themeChoice === 'dark' ? 'Malam' : 'Siang')
+       : (button.dataset.themeChoice === 'dark' ? 'Dark' : 'Day');
+   });
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
    nodes.forEach(n=>{
