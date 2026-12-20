@@ -442,7 +442,21 @@
     .menu-btn{border:1px solid var(--border);background:var(--surface);color:var(--primary);border-radius:12px;padding:9px 12px;font:700 13px inherit;cursor:pointer}
     .product-menu{display:none;max-width:1160px;margin:0 auto;padding:0 20px 14px;gap:18px;flex-wrap:wrap}
     .product-menu.open{display:flex}.product-menu a{color:var(--text);text-decoration:none;font-weight:700;font-size:13px}
-    @media(max-width:650px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 0}.controls{gap:5px}.pill-btn{padding:7px 9px!important}.brand-text strong{font-size:14px}.brand-text span{font-size:10px}.menu-btn{padding:8px 10px}.product-menu{flex-direction:column;gap:0}.product-menu a{padding:10px 0;border-top:1px solid var(--border)}}
+    @media(max-width:650px){
+      header .container.nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "controls controls" "links links";gap:7px 10px;padding:8px 14px 9px;min-height:0;height:auto}
+      header .brand{grid-area:brand;display:flex;align-items:center;min-width:0;width:auto;gap:9px}
+      header .brand-logo{width:40px;height:40px;flex:0 0 40px}
+      header .brand-text{min-width:0}
+      header .brand-text strong{font-size:15px;line-height:1.18;white-space:nowrap}
+      header .brand-text span{font-size:11px;line-height:1.25}
+      header .controls{grid-area:controls;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+      header .pill-group{flex:0 0 auto;white-space:nowrap}
+      header .pill-btn{font-size:12px;padding:7px 11px!important}
+      header .menu-btn{grid-area:menu;justify-self:end;font:600 13px/1.2 inherit;white-space:nowrap;padding:10px 16px}
+      header .product-menu{grid-area:links;width:100%;padding:0 4px 8px;flex-direction:column;gap:0}
+      header .product-menu a{padding:10px 0;border-top:1px solid var(--border)}
+    }
+    @media(max-width:380px){header .brand-logo{width:36px;height:36px;flex-basis:36px}header .brand-text strong{font-size:14px}header .brand-text span{font-size:10px}header .pill-btn{padding:7px 9px!important}header .menu-btn{padding:9px 12px}}
 
     /* Product information page header: keep branding and controls compact on phones */
     @media(max-width:650px){

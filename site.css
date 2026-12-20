@@ -111,3 +111,37 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
  .site-header .nav-links.open{display:flex;}
  [data-theme="dark"] .site-header .nav-links{background:#131f19;}
 }
+
+/* v5: consistent compact mobile header across company pages */
+@media (max-width:650px){
+  .site-header .container.nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "brand menu"
+      "language theme"
+      "links links";
+    align-items:center;
+    gap:7px 10px;
+    min-height:0;
+    padding:8px 0 9px;
+  }
+  .site-header .brand{grid-area:brand;display:flex;align-items:center;gap:9px;min-width:0;max-width:none}
+  .site-header .brand-logo{width:40px;height:40px;flex:0 0 40px}
+  .site-header .brand>span{display:flex;flex-direction:column;min-width:0}
+  .site-header .brand-name{font-size:12px;line-height:1.18;letter-spacing:.01em;white-space:normal}
+  .site-header .brand-tag{font-size:8px;line-height:1.2;letter-spacing:.025em;margin-top:2px}
+  .site-header .menu-toggle{grid-area:menu;display:inline-flex;align-items:center;justify-content:center;min-width:94px;padding:10px 16px;font-size:13px;line-height:1.1}
+  .site-header .language-switch{grid-area:language;justify-self:start;margin:0}
+  .site-header .theme-switch{grid-area:theme;justify-self:end}
+  .site-header .lang-option,.site-header .theme-option{padding:7px 11px;font-size:12px;line-height:1.1}
+  .site-header .nav-links{grid-area:links;position:static;display:none;width:100%;margin-top:2px;padding:7px 12px 10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .site-header .nav-links.open{display:flex}
+}
+@media(max-width:380px){
+  .site-header .brand-name{font-size:11px}
+  .site-header .brand-tag{font-size:7px}
+  .site-header .brand-logo{width:36px;height:36px;flex-basis:36px}
+  .site-header .menu-toggle{min-width:82px;padding:9px 12px}
+  .site-header .lang-option,.site-header .theme-option{padding:7px 9px}
+}

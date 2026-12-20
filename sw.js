@@ -1,4 +1,4 @@
-const CACHE_NAME = "tkc-site-v1.2.0";
+const CACHE_NAME = "tkc-site-v1.3.0";
 const APP_SHELL = ["./", "./index.html", "./site.css", "./site.js", "./manifest.json", "./about.html", "./products.html", "./mykalori.html", "./faq.html", "./terms.html", "./disclaimer.html", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./temankasihcare-logo.png"];
 
 self.addEventListener("install", (event) => {
