@@ -472,198 +472,8 @@
       header .menu-btn{font:600 13px/1.2 inherit;white-space:nowrap;padding:9px 12px;}
       header .product-menu{grid-column:1;width:100%;padding:0 4px 8px;}
     }
-  
-    .site-header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
-    .site-header .container.nav{max-width:1160px;margin:0 auto;padding:10px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "language theme" "links links";align-items:center;gap:8px 14px;height:auto}
-    .site-header .brand{grid-area:brand;display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:var(--text)}
-    .site-header .brand-logo{width:44px;height:44px;object-fit:contain;flex:0 0 44px}
-    .site-header .brand-name{display:block;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:.01em}
-    .site-header .brand-tag{display:block;font-size:10px;line-height:1.25;font-weight:700;letter-spacing:.04em;margin-top:3px}
-    .site-header .language-switch,.site-header .theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px}
-    .site-header .language-switch{grid-area:language;justify-self:start}
-    .site-header .theme-switch{grid-area:theme;justify-self:end}
-    .site-header .lang-option,.site-header .theme-option{border:0;background:transparent;color:var(--text-muted);border-radius:999px;padding:8px 13px;font:600 13px/1.15 inherit;cursor:pointer}
-    .site-header .lang-option.active,.site-header .theme-option.active{background:var(--primary);color:#fff}
-    .site-header .menu-toggle{grid-area:menu;justify-self:end;border:1px solid var(--border);background:var(--surface);color:var(--primary);border-radius:13px;padding:11px 22px;font:600 14px/1.2 inherit;cursor:pointer}
-    .site-header .nav-links{grid-area:links;display:none;flex-direction:column;gap:0;padding:8px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-    .site-header .nav-links.open{display:flex}
-    .site-header .nav-links a{padding:12px 0;color:var(--text-muted);text-decoration:none;font-weight:650;border-bottom:1px solid var(--border)}
-    .site-header .nav-links a:last-child{border-bottom:0}
-    @media(min-width:760px){.site-header .container.nav{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand language theme menu" "links links links links"}.site-header .nav-links.open{flex-direction:row;gap:24px}.site-header .nav-links a{border:0}}
-    @media(max-width:520px){.site-header .container.nav{padding:9px 14px;gap:7px 10px}.site-header .brand-logo{width:40px;height:40px;flex-basis:40px}.site-header .brand-name{font-size:12px}.site-header .brand-tag{font-size:8px}.site-header .menu-toggle{padding:10px 17px;font-size:13px}.site-header .lang-option,.site-header .theme-option{padding:7px 11px;font-size:12px}}
-
-  
-/* Mobile header controls: language, appearance and menu on one row */
-@media (max-width: 520px) {
-  .site-header .container.nav {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "brand brand brand"
-      "language theme menu"
-      "links links links";
-    column-gap: 6px;
-    row-gap: 8px;
-    padding: 9px 14px;
-  }
-  .site-header .language-switch { justify-self: start; }
-  .site-header .theme-switch { justify-self: center; }
-  .site-header .menu-toggle {
-    justify-self: end;
-    padding: 9px 13px;
-    white-space: nowrap;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 9px;
-    white-space: nowrap;
-  }
-}
-
-
-/* v8: place language, appearance and Menu controls on one shared mobile row */
-@media (max-width: 650px) {
-  .site-header .container.nav,
-  .site-header .nav {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
-    grid-template-areas:
-      "brand brand brand"
-      "language theme menu"
-      "links links links" !important;
-    align-items: center !important;
-    column-gap: 5px !important;
-    row-gap: 8px !important;
-    width: 100%;
-    padding: 9px 12px 10px !important;
-    box-sizing: border-box;
-  }
-  .site-header .brand { grid-area: brand !important; }
-  .site-header .language-switch {
-    grid-area: language !important;
-    justify-self: start !important;
-    margin: 0 !important;
-  }
-  .site-header .theme-switch {
-    grid-area: theme !important;
-    justify-self: center !important;
-    margin: 0 !important;
-  }
-  .site-header .menu-toggle {
-    grid-area: menu !important;
-    justify-self: end !important;
-    min-width: 0 !important;
-    padding: 9px 11px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 8px !important;
-    min-width: 0 !important;
-    font-size: 11px !important;
-    white-space: nowrap !important;
-  }
-  .site-header .nav-links {
-    grid-area: links !important;
-    width: 100% !important;
-  }
-}
-@media (max-width: 370px) {
-  .site-header .container.nav,
-  .site-header .nav { column-gap: 3px !important; padding-left: 8px !important; padding-right: 8px !important; }
-  .site-header .lang-option,
-  .site-header .theme-option { padding-left: 6px !important; padding-right: 6px !important; font-size: 10px !important; }
-  .site-header .menu-toggle { padding-left: 8px !important; padding-right: 8px !important; }
-}
-
-
-/* v9: hard-position all three mobile header controls on the same second row */
-@media screen and (max-width: 650px) {
-  .site-header .container.nav {
-    display: grid !important;
-    grid-template-columns: max-content max-content max-content !important;
-    grid-template-rows: auto auto auto !important;
-    grid-template-areas: none !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 9px 12px 10px !important;
-    box-sizing: border-box !important;
-  }
-  .site-header .container.nav > .brand {
-    grid-area: auto !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-    width: 100% !important;
-    max-width: none !important;
-  }
-  .site-header .container.nav > .language-switch {
-    grid-area: auto !important;
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    justify-self: start !important;
-    margin: 0 !important;
-  }
-  .site-header .container.nav > .theme-switch {
-    grid-area: auto !important;
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    justify-self: center !important;
-    margin: 0 !important;
-  }
-  .site-header .container.nav > .menu-toggle {
-    grid-area: auto !important;
-    grid-column: 3 !important;
-    grid-row: 2 !important;
-    justify-self: end !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 9px 12px !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-  }
-  .site-header .container.nav > .nav-links {
-    grid-area: auto !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 3 !important;
-    width: 100% !important;
-  }
-  .site-header .container.nav > .nav-cta {
-    display: none !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 8px !important;
-    min-width: 0 !important;
-    font-size: 11px !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-  }
-}
-@media screen and (max-width: 370px) {
-  .site-header .container.nav {
-    column-gap: 4px !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding-left: 6px !important;
-    padding-right: 6px !important;
-    font-size: 10px !important;
-  }
-  .site-header .menu-toggle {
-    padding-left: 8px !important;
-    padding-right: 8px !important;
-    font-size: 11px !important;
-  }
-}
-
-</style>
+  </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
   <header class="site-header"><div class="container nav">
@@ -683,7 +493,7 @@
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://mykalori.temankasihcare.com/" target="_blank" rel="noopener" data-i18n="ctaPrimary">Visit MyKalori</a>
-            <a class="btn btn-secondary" href="contact.html" data-i18n="ctaSecondary">Contact Support</a>
+            <a class="btn btn-secondary" href="contact.html?product=MyKalori" data-i18n="ctaSecondary">Contact Support</a>
           </div>
           <div class="micro-note" data-i18n="microNote">
             No heavy installation needed. Add directly to your iPhone or Android Home Screen. Access details are sent from support@temankasihcare.com after purchase. Please check your spam or junk folder too.
@@ -785,27 +595,19 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-flex">
-      <div>
-        <strong>TEMAN KASIH CARE SERVICES</strong> (SSM: AS0517732-W)<br />
-        <span data-i18n="footerSupport">After-sales support: support@temankasihcare.com</span>
-      </div>
-      <div class="footer-links">
-        <a href="products.html">All Products</a>
-        <a href="privacy.html">Privacy Notice</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="disclaimer.html">Disclaimer</a>
-        <a href="contact.html" data-i18n="contactLink">Contact Us</a>
-      </div>
-      <div class="footer-version">Website v9</div>
-    </div></footer>
+  <footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><div class="brand-name" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p>Malaysian software company developing practical digital applications.</p><p><strong>By Malaysians, For Malaysians.</strong></p><p>SSM Registration No. AS0517732-W</p></div>
+<div><h3>Explore</h3><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="faq.html">Frequently Asked Questions</a><a href="contact.html">Contact Us</a></div>
+<div><h3>Legal & Support</h3><a href="privacy.html">Privacy Notice</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
+</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v10</span></div>
+</div></footer>
 
   <script>
     const copy = {
       en: {
         dayMode: "Day",
-        darkMode: "Malam",
+        darkMode: "Dark",
         badge: "By Malaysians, For Malaysians",
         heroTitle: "Track local Malaysian meals in seconds with AI photo scan.",
         heroDesc: "Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.",
@@ -878,30 +680,29 @@
     };
 
     function setLang(lang) {
+      lang = lang === "bm" || lang === "ms" ? "bm" : "en";
       document.documentElement.lang = lang === "bm" ? "ms" : "en";
-      document.querySelectorAll("[data-lang]").forEach((el) => el.classList.toggle("active", (el.dataset.lang === "ms" || el.dataset.lang === "bm") === (lang === "bm")));
-      const enButton=document.getElementById("lang-en"), bmButton=document.getElementById("lang-bm");
-      if(enButton) enButton.classList.toggle("active",lang==="en");
-      if(bmButton) bmButton.classList.toggle("active",lang==="bm");
-
-      document.querySelectorAll("[data-lang]").forEach((el) => el.classList.toggle("active", (el.dataset.lang === "ms" || el.dataset.lang === "bm") === (lang === "bm")));
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (copy[lang][key]) {
-          el.textContent = copy[lang][key];
-        }
+      document.querySelectorAll("[data-lang]").forEach(el => {
+        const selected = (el.dataset.lang === "ms" || el.dataset.lang === "bm") === (lang === "bm");
+        el.classList.toggle("active", selected);
+        el.setAttribute("aria-pressed", String(selected));
       });
-
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (copy[lang][key]) el.textContent = copy[lang][key];
+      });
       try { localStorage.setItem("tkc-language", lang); localStorage.setItem("tkc_site_lang", lang); } catch(e) {}
     }
 
     function setTheme(theme) {
       theme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", theme);
-      document.querySelectorAll("[data-theme-choice]").forEach(el => el.classList.toggle("active", el.dataset.themeChoice === theme));
-      const lightButton=document.getElementById("theme-light"), darkButton=document.getElementById("theme-dark");
-      if(lightButton) lightButton.classList.toggle("active",theme==="light");
-      if(darkButton) darkButton.classList.toggle("active",theme==="dark");
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-choice]").forEach(el => {
+        const selected = el.dataset.themeChoice === theme;
+        el.classList.toggle("active", selected);
+        el.setAttribute("aria-pressed", String(selected));
+      });
       try { localStorage.setItem("tkc_site_theme", theme); } catch(e) {}
       document.cookie = "tkc_site_theme=" + encodeURIComponent(theme) + "; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.temankasihcare.com; Secure";
     }
@@ -912,9 +713,9 @@
       const savedTheme = cookieTheme ? decodeURIComponent(cookieTheme) : (localStorage.getItem("tkc_site_theme") || "light");
       setTheme(savedTheme);
       setLang(savedLang);
-      
+
     })();
   </script>
-<script src="site.js"></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="site.js"></script>
+</body>
 </html>

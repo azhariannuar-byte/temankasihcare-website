@@ -147,172 +147,39 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 }
 
 
-/* Mobile header controls: language, appearance and menu on one row */
-@media (max-width: 520px) {
+/* v10: shared mobile header controls row on every page */
+@media (max-width:768px) {
   .site-header .container.nav {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "brand brand brand"
-      "language theme menu"
-      "links links links";
-    column-gap: 6px;
-    row-gap: 8px;
-    padding: 9px 14px;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    column-gap:8px !important;
+    row-gap:8px !important;
+    min-height:0 !important;
   }
-  .site-header .language-switch { justify-self: start; }
-  .site-header .theme-switch { justify-self: center; }
+  .site-header .brand {
+    flex:1 0 100% !important;
+    width:100% !important;
+  }
+  .site-header .language-switch,
+  .site-header .theme-switch,
   .site-header .menu-toggle {
-    justify-self: end;
-    padding: 9px 13px;
-    white-space: nowrap;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 9px;
-    white-space: nowrap;
-  }
-}
-
-
-/* v8: place language, appearance and Menu controls on one shared mobile row */
-@media (max-width: 650px) {
-  .site-header .container.nav,
-  .site-header .nav {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
-    grid-template-areas:
-      "brand brand brand"
-      "language theme menu"
-      "links links links" !important;
-    align-items: center !important;
-    column-gap: 5px !important;
-    row-gap: 8px !important;
-    width: 100%;
-    padding: 9px 12px 10px !important;
-    box-sizing: border-box;
-  }
-  .site-header .brand { grid-area: brand !important; }
-  .site-header .language-switch {
-    grid-area: language !important;
-    justify-self: start !important;
-    margin: 0 !important;
-  }
-  .site-header .theme-switch {
-    grid-area: theme !important;
-    justify-self: center !important;
-    margin: 0 !important;
+    flex:0 0 auto !important;
+    margin:0 !important;
   }
   .site-header .menu-toggle {
-    grid-area: menu !important;
-    justify-self: end !important;
-    min-width: 0 !important;
-    padding: 9px 11px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 8px !important;
-    min-width: 0 !important;
-    font-size: 11px !important;
-    white-space: nowrap !important;
+    margin-left:auto !important;
   }
   .site-header .nav-links {
-    grid-area: links !important;
-    width: 100% !important;
+    flex:1 0 100% !important;
+    width:100% !important;
+    position:static !important;
   }
+  .site-header .nav-cta { display:none !important; }
 }
-@media (max-width: 370px) {
-  .site-header .container.nav,
-  .site-header .nav { column-gap: 3px !important; padding-left: 8px !important; padding-right: 8px !important; }
-  .site-header .lang-option,
-  .site-header .theme-option { padding-left: 6px !important; padding-right: 6px !important; font-size: 10px !important; }
-  .site-header .menu-toggle { padding-left: 8px !important; padding-right: 8px !important; }
-}
-
-
-/* v9: hard-position all three mobile header controls on the same second row */
-@media screen and (max-width: 650px) {
-  .site-header .container.nav {
-    display: grid !important;
-    grid-template-columns: max-content max-content max-content !important;
-    grid-template-rows: auto auto auto !important;
-    grid-template-areas: none !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 9px 12px 10px !important;
-    box-sizing: border-box !important;
-  }
-  .site-header .container.nav > .brand {
-    grid-area: auto !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-    width: 100% !important;
-    max-width: none !important;
-  }
-  .site-header .container.nav > .language-switch {
-    grid-area: auto !important;
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    justify-self: start !important;
-    margin: 0 !important;
-  }
-  .site-header .container.nav > .theme-switch {
-    grid-area: auto !important;
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    justify-self: center !important;
-    margin: 0 !important;
-  }
-  .site-header .container.nav > .menu-toggle {
-    grid-area: auto !important;
-    grid-column: 3 !important;
-    grid-row: 2 !important;
-    justify-self: end !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 9px 12px !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-  }
-  .site-header .container.nav > .nav-links {
-    grid-area: auto !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 3 !important;
-    width: 100% !important;
-  }
-  .site-header .container.nav > .nav-cta {
-    display: none !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 7px 8px !important;
-    min-width: 0 !important;
-    font-size: 11px !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-  }
-}
-@media screen and (max-width: 370px) {
-  .site-header .container.nav {
-    column-gap: 4px !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
-  }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding-left: 6px !important;
-    padding-right: 6px !important;
-    font-size: 10px !important;
-  }
-  .site-header .menu-toggle {
-    padding-left: 8px !important;
-    padding-right: 8px !important;
-    font-size: 11px !important;
-  }
+@media (max-width:390px) {
+  .site-header .container.nav { column-gap:6px !important; }
+  .site-header .lang-option,.site-header .theme-option { padding:7px 8px !important; }
+  .site-header .menu-toggle { padding:8px 10px !important; }
 }
