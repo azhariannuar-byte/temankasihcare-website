@@ -145,3 +145,30 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
   .site-header .menu-toggle{min-width:82px;padding:9px 12px}
   .site-header .lang-option,.site-header .theme-option{padding:7px 9px}
 }
+
+
+/* Mobile header controls: language, appearance and menu on one row */
+@media (max-width: 520px) {
+  .site-header .container.nav {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand brand brand"
+      "language theme menu"
+      "links links links";
+    column-gap: 6px;
+    row-gap: 8px;
+    padding: 9px 14px;
+  }
+  .site-header .language-switch { justify-self: start; }
+  .site-header .theme-switch { justify-self: center; }
+  .site-header .menu-toggle {
+    justify-self: end;
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+  .site-header .lang-option,
+  .site-header .theme-option {
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+}

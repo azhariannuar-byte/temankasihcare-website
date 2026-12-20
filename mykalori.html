@@ -492,7 +492,34 @@
     @media(min-width:760px){.site-header .container.nav{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand language theme menu" "links links links links"}.site-header .nav-links.open{flex-direction:row;gap:24px}.site-header .nav-links a{border:0}}
     @media(max-width:520px){.site-header .container.nav{padding:9px 14px;gap:7px 10px}.site-header .brand-logo{width:40px;height:40px;flex-basis:40px}.site-header .brand-name{font-size:12px}.site-header .brand-tag{font-size:8px}.site-header .menu-toggle{padding:10px 17px;font-size:13px}.site-header .lang-option,.site-header .theme-option{padding:7px 11px;font-size:12px}}
 
-  </style>
+  
+/* Mobile header controls: language, appearance and menu on one row */
+@media (max-width: 520px) {
+  .site-header .container.nav {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand brand brand"
+      "language theme menu"
+      "links links links";
+    column-gap: 6px;
+    row-gap: 8px;
+    padding: 9px 14px;
+  }
+  .site-header .language-switch { justify-self: start; }
+  .site-header .theme-switch { justify-self: center; }
+  .site-header .menu-toggle {
+    justify-self: end;
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+  .site-header .lang-option,
+  .site-header .theme-option {
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+}
+
+</style>
 </head>
 <body>
   <header class="site-header"><div class="container nav">
