@@ -110,6 +110,63 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
   }
 }
 
+
+/* v8: place language, appearance and Menu controls on one shared mobile row */
+@media (max-width: 650px) {
+  .site-header .container.nav,
+  .site-header .nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "brand brand brand"
+      "language theme menu"
+      "links links links" !important;
+    align-items: center !important;
+    column-gap: 5px !important;
+    row-gap: 8px !important;
+    width: 100%;
+    padding: 9px 12px 10px !important;
+    box-sizing: border-box;
+  }
+  .site-header .brand { grid-area: brand !important; }
+  .site-header .language-switch {
+    grid-area: language !important;
+    justify-self: start !important;
+    margin: 0 !important;
+  }
+  .site-header .theme-switch {
+    grid-area: theme !important;
+    justify-self: center !important;
+    margin: 0 !important;
+  }
+  .site-header .menu-toggle {
+    grid-area: menu !important;
+    justify-self: end !important;
+    min-width: 0 !important;
+    padding: 9px 11px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .lang-option,
+  .site-header .theme-option {
+    padding: 7px 8px !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-links {
+    grid-area: links !important;
+    width: 100% !important;
+  }
+}
+@media (max-width: 370px) {
+  .site-header .container.nav,
+  .site-header .nav { column-gap: 3px !important; padding-left: 8px !important; padding-right: 8px !important; }
+  .site-header .lang-option,
+  .site-header .theme-option { padding-left: 6px !important; padding-right: 6px !important; font-size: 10px !important; }
+  .site-header .menu-toggle { padding-left: 8px !important; padding-right: 8px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -190,7 +247,7 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 </div>
 <div class="modal" id="confirmation" role="status" aria-live="polite"></div>
 </form>
-<footer><span class="footer-company">© <span id="year"></span> Teman Kasih Care Services · SSM AS0517732-W</span><span class="footer-tagline">By Malaysians, For Malaysians</span></footer>
+<footer><span class="footer-company">© <span id="year"></span> Teman Kasih Care Services · SSM AS0517732-W</span><span class="footer-tagline">By Malaysians, For Malaysians</span><span class="footer-version">Website v8</span></footer>
 </div>
 <script>
 const SUPPORT_API = "https://temankasihcare-support.temankasihcare.workers.dev/api/support";
