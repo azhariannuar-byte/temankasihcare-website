@@ -248,3 +248,21 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
     bottom: 68px !important;
   }
 }
+
+
+/* Draggable support launcher */
+#tkcSupportLauncher.tkc-chat-launcher {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+  will-change: left, top;
+}
+#tkcSupportLauncher.tkc-chat-launcher:active { cursor: grabbing; }
+#tkcSupportLauncher.tkc-chat-launcher.is-positioned {
+  right: auto !important;
+  bottom: auto !important;
+  left: auto;
+  top: auto;
+}
