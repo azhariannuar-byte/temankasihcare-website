@@ -1,5 +1,5 @@
 TEMAN KASIH CARE SERVICES — COMPANY WEBSITE PROTOTYPE
-Version: Website support-widget fix (cache tkc-site-v1.4.6)
+Version: Website support-widget fix (cache tkc-site-v1.9.0)
 Positioning: Malaysian software company developing practical digital applications.
 Tagline: By Malaysians, For Malaysians.
 
@@ -46,4 +46,4 @@ SUPPORT WIDGET UPDATE
 - No AI API, external chat service, or Cloudflare Worker is used by the widget.
 - The floating launcher is initialized after DOM readiness (or immediately when the DOM is already ready).
 - The launcher uses fixed viewport positioning and a high-priority z-index.
-- Service worker cache: tkc-site-v1.4.6.
+- Service worker cache: tkc-site-v1.9.0.

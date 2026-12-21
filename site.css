@@ -318,3 +318,19 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 #tkcSupportLauncher.tkc-chat-launcher:hover {
   transform: none !important;
 }
+
+
+/* Website v19: keep the support launcher a single-line pill at either snapped edge. */
+#tkcSupportLauncher.tkc-chat-launcher {
+  white-space: nowrap !important;
+  width: max-content !important;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box;
+}
+#tkcSupportLauncher.tkc-chat-launcher.is-positioned {
+  width: max-content !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
