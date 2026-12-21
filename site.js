@@ -31,11 +31,23 @@
  const langButtons=[...document.querySelectorAll('.lang-option')];
  const originalText=new WeakMap();
  function setLanguage(lang){
-   lang=lang==='ms'?'ms':'en';
+   lang=(lang==='ms'||lang==='bm')?'ms':'en';
    document.documentElement.lang=lang;
    document.body.classList.toggle('lang-ms',lang==='ms');
    langButtons.forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
-   document.querySelectorAll('[data-en][data-ms]').forEach(el=>{el.textContent=el.dataset[lang];});
+   document.querySelectorAll('[data-en]').forEach(el=>{
+     const translated = lang === 'ms' ? (el.dataset.ms ?? el.dataset.bm) : el.dataset.en;
+     if (translated !== undefined) el.textContent = translated;
+   });
+   document.querySelectorAll('[data-placeholder-en]').forEach(el=>{
+     const translated = lang === 'ms' ? (el.dataset.placeholderMs ?? el.dataset.placeholderBm) : el.dataset.placeholderEn;
+     if (translated !== undefined) el.placeholder = translated;
+   });
+   document.querySelectorAll('[data-title-en]').forEach(el=>{
+     const translated = lang === 'ms' ? (el.dataset.titleMs ?? el.dataset.titleBm) : el.dataset.titleEn;
+     if (translated !== undefined) el.title = translated;
+   });
+   document.dispatchEvent(new CustomEvent('tkc:languagechange',{detail:{language:lang}}));
    // Theme controls are buttons, so translate them explicitly (the text-node
    // translator intentionally skips buttons to avoid changing control labels).
    document.querySelectorAll('.theme-option[data-theme-choice]').forEach(button=>{
@@ -46,7 +58,7 @@
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
    nodes.forEach(n=>{
-     if(!n.parentElement.closest('script,style,textarea,input,select,option,button')){
+     if(!n.parentElement.closest('script,style,textarea,input,select,option,button,[data-en]')){
        if(!originalText.has(n)) originalText.set(n,n.nodeValue);
        const original=originalText.get(n);const trimmed=original.trim();
        if(translations[trimmed]) n.nodeValue=original.replace(trimmed,lang==='ms'?translations[trimmed]:trimmed);

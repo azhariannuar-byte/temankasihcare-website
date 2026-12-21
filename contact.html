@@ -1,16 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="bm">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <title>Customer Support | Teman Kasih Care</title>
-<link rel="icon" href="assets/teman-kasih-care-mark.svg" type="image/svg+xml">
+<link href="assets/teman-kasih-care-mark.svg" rel="icon" type="image/svg+xml"/>
 <style>
-:root{--green:#075f34;--green2:#16834a;--lime:#78bd35;--ink:#202923;--muted:#69746d;--line:#e5ebe6;--wash:#f7faf7;--cream:#f8f7f2}
+:root{--green:#075f34;--green2:#16834a;--lime:#78bd35;--ink:#202923;--muted:#69746d;--line:#e5ebe6;--wash:#f7faf7;--cream:#f8f7f2;--bg:var(--paper,#f7f9f7);--surface:var(--white,#fff);--text:var(--ink);--text-muted:var(--muted);--border:var(--line)}
 *{box-sizing:border-box}body{margin:0;background:#f7f9f7;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .wrap{max-width:780px;margin:0 auto;padding:26px 18px 52px}
 header{display:flex;align-items:center;gap:10px;padding:5px 0 22px;min-width:0}
@@ -62,93 +63,111 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 .hero{padding:24px 20px}form{padding:21px 18px}
 .actions{display:block}.actions button{width:100%;margin-top:8px}
 }
+
+/* Contact page: use the shared Day / Malam design tokens for consistent contrast. */
+body{background:var(--bg);color:var(--text)}
+.wrap{color:var(--text)}
+.wrap .hero, .wrap form, .wrap .privacy-page{background:var(--surface);border-color:var(--border);color:var(--text)}
+.wrap h1,.wrap h2,.wrap h3,.wrap label,.wrap .notice strong{color:var(--text)}
+.wrap .sub,.wrap .notice p,.wrap .hint,.wrap footer{color:var(--text-muted)}
+.wrap .notice,.wrap .filebox,.wrap .consent,.wrap select,.wrap input:not([type=checkbox]):not([type=file]),.wrap textarea{background:var(--bg);border-color:var(--border);color:var(--text)}
+.wrap .secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.wrap .privacy-link,.wrap .consent a{color:var(--green)}
+.wrap .prototype{background:var(--green-soft);border-color:var(--border);color:var(--text)}
+:root[data-theme="dark"]{--bg:var(--paper);--surface:var(--white);--text:var(--ink);--text-muted:var(--muted);--border:var(--line)}
+[data-theme="dark"] .wrap .hero,[data-theme="dark"] .wrap form,[data-theme="dark"] .wrap .privacy-page{background:var(--surface);border-color:var(--border);color:var(--text)}
+[data-theme="dark"] .wrap .notice,[data-theme="dark"] .wrap .filebox,[data-theme="dark"] .wrap .consent,[data-theme="dark"] .wrap select,[data-theme="dark"] .wrap input:not([type=checkbox]):not([type=file]),[data-theme="dark"] .wrap textarea{background:#17271e;border-color:var(--border);color:var(--text)}
+[data-theme="dark"] .wrap .notice strong,[data-theme="dark"] .wrap label,[data-theme="dark"] .wrap h1,[data-theme="dark"] .wrap h2{color:var(--text)}
+[data-theme="dark"] .wrap .notice p,[data-theme="dark"] .wrap .sub,[data-theme="dark"] .wrap .hint{color:var(--text-muted)}
+[data-theme="dark"] .wrap .secondary{background:#17271e;color:var(--text);border-color:var(--border)}
+
 </style>
-<link rel="stylesheet" href="site.css">
+<link href="site.css" rel="stylesheet"/>
 </head>
 <body>
 <div class="wrap">
 <header class="site-header"><div class="container nav">
-<a class="brand" href="index.html" aria-label="Teman Kasih Care home"><img class="brand-logo" src="temankasihcare-logo.png" alt="Teman Kasih Care logo"><span><span class="brand-name">TEMAN KASIH CARE SERVICES</span><span class="brand-tag">BY MALAYSIANS, FOR MALAYSIANS</span></span></a>
-<div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="lang-option">EN</button><button type="button" data-lang="ms" class="lang-option">BM</button></div><div class="theme-switch" role="group" aria-label="Appearance"><button type="button" class="theme-option" data-theme-choice="light">Day</button><button type="button" class="theme-option" data-theme-choice="dark">Dark</button></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
-<nav class="nav-links" id="mainNav"><a href="index.html" aria-current="page" data-en="Home" data-bm="Utama">Home</a><a href="about.html"  data-en="About Us" data-bm="Mengenai Kami">About Us</a><a href="products.html"  data-en="Our Products" data-bm="Produk Kami">Our Products</a><a href="faq.html"  data-en="FAQ" data-bm="Soalan Lazim">FAQ</a><a href="contact.html" data-en="Contact Us" data-bm="Hubungi Kami">Contact Us</a></nav>
-<a class="nav-cta" href="products.html" data-en="Explore Products" data-bm="Lihat Produk">Explore Products</a></div></header>
+<a aria-label="Teman Kasih Care home" class="brand" href="index.html"><img alt="Teman Kasih Care logo" class="brand-logo" src="temankasihcare-logo.png"/><span><span class="brand-name">TEMAN KASIH CARE SERVICES</span><span class="brand-tag">BY MALAYSIANS, FOR MALAYSIANS</span></span></a>
+<div aria-label="Language" class="language-switch" role="group"><button class="lang-option" data-lang="en" type="button">EN</button><button class="lang-option" data-lang="ms" type="button">BM</button></div><div aria-label="Appearance" class="theme-switch" role="group"><button class="theme-option" data-theme-choice="light" type="button">Day</button><button class="theme-option" data-theme-choice="dark" type="button">Dark</button></div><button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<nav class="nav-links" id="mainNav"><a aria-current="page" data-bm="Utama" data-en="Home" href="index.html">Home</a><a data-bm="Mengenai Kami" data-en="About Us" href="about.html">About Us</a><a data-bm="Produk Kami" data-en="Our Products" href="products.html">Our Products</a><a data-bm="Soalan Lazim" data-en="FAQ" href="faq.html">FAQ</a><a data-bm="Hubungi Kami" data-en="Contact Us" href="contact.html">Contact Us</a></nav>
+<a class="nav-cta" data-bm="Lihat Produk" data-en="Explore Products" href="products.html">Explore Products</a></div></header>
 <section class="hero">
-<div class="kicker" data-en="CUSTOMER SUPPORT" data-bm="SOKONGAN PELANGGAN">CUSTOMER SUPPORT</div>
-<h1 data-en="How can we help you?" data-bm="Bagaimana kami boleh membantu anda?">How can we help you?</h1>
-<p class="sub" data-en="Send us your question, feedback or a technical issue. Our support team will review your request." data-bm="Hantarkan pertanyaan, maklum balas atau isu teknikal anda. Pasukan sokongan kami akan menyemak permintaan anda.">Send us your question, feedback or a technical issue. Our support team will review your request.</p>
+<div class="kicker" data-bm="SOKONGAN PELANGGAN" data-en="CUSTOMER SUPPORT">CUSTOMER SUPPORT</div>
+<h1 data-bm="Bagaimana kami boleh membantu anda?" data-en="How can we help you?">How can we help you?</h1>
+<p class="sub" data-bm="Hantarkan pertanyaan, maklum balas atau isu teknikal anda. Pasukan sokongan kami akan menyemak permintaan anda." data-en="Send us your question, feedback or a technical issue. Our support team will review your request.">Send us your question, feedback or a technical issue. Our support team will review your request.</p>
 <div class="notice">
-<strong data-en="Support & after-sales service" data-bm="Sokongan & khidmat selepas jualan">Support & after-sales service</strong>
-<p data-en="Our usual response time is 3–4 business days." data-bm="Masa maklum balas biasa kami ialah 3–4 hari bekerja.">Our usual response time is 3–4 business days.</p>
+<strong data-bm="Sokongan &amp; khidmat selepas jualan" data-en="Support &amp; after-sales service">Support &amp; after-sales service</strong>
+<p data-bm="Masa maklum balas biasa kami ialah 3–4 hari bekerja." data-en="Our usual response time is 3–4 business days.">Our usual response time is 3–4 business days.</p>
 </div>
 </section>
-<form id="supportForm" novalidate>
-<input type="hidden" name="language" id="formLanguage" value="bm">
-<div class="field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-<label for="website" data-en="Leave this field empty" data-bm="Biarkan ruangan ini kosong">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+<form id="supportForm" novalidate="">
+<input id="formLanguage" name="language" type="hidden" value="bm"/>
+<div aria-hidden="true" class="field" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+<label data-bm="Biarkan ruangan ini kosong" data-en="Leave this field empty" for="website">Leave this field empty</label><input autocomplete="off" id="website" name="website" tabindex="-1" type="text"/>
 </div>
-<h2 data-en="Submit a support request" data-bm="Hantar permintaan sokongan">Submit a support request</h2>
+<h2 data-bm="Hantar permintaan sokongan" data-en="Submit a support request">Submit a support request</h2>
 <div class="field">
-<label for="product" data-en="Product" data-bm="Produk">Product</label>
-<select id="product" name="product" required>
-<option value="MyKalori">MyKalori</option>
-<option value="MyBelanja">MyBelanja</option>
-<option value="MyGig">MyGig</option>
-<option value="MyMessenger">MyMessenger</option>
-<option value="MyKucing">MyKucing</option>
-<option value="Other" data-en="Other" data-bm="Lain-lain">Other</option>
+<label data-bm="Produk" data-en="Product" for="product">Product</label>
+<select id="product" name="product" required="">
+<option data-bm="MyKalori" data-en="MyKalori" value="MyKalori">MyKalori</option>
+<option data-bm="MyBelanja" data-en="MyBelanja" value="MyBelanja">MyBelanja</option>
+<option data-bm="MyGig" data-en="MyGig" value="MyGig">MyGig</option>
+<option data-bm="MyMessenger" data-en="MyMessenger" value="MyMessenger">MyMessenger</option>
+<option data-bm="MyKucing" data-en="MyKucing" value="MyKucing">MyKucing</option>
+<option data-bm="Lain-lain" data-en="Other" value="Other">Other</option>
 </select>
 </div>
 <div class="field">
-<label for="topic" data-en="Topic" data-bm="Topik">Topik</label>
-<select id="topic" name="topic" required>
-<option value="Technical issue" data-en="Technical issue / App display" data-bm="Isu teknikal / Paparan aplikasi">Isu teknikal / Paparan aplikasi</option>
-<option value="Account or licence activation" data-en="Account / Licence activation" data-bm="Akaun / Pengaktifan lesen">Akaun / Pengaktifan lesen</option>
-<option value="Purchase or Shopee order" data-en="Purchase / Shopee order" data-bm="Pembelian / Pesanan Shopee">Pembelian / Pesanan Shopee</option>
-<option value="Feedback or suggestion" data-en="Feedback / Suggestion" data-bm="Maklum balas / Cadangan">Maklum balas / Cadangan</option>
-<option value="Other enquiry" data-en="Other enquiry" data-bm="Pertanyaan lain">Pertanyaan lain</option>
+<label data-bm="Topik" data-en="Topic" for="topic">Topik</label>
+<select id="topic" name="topic" required="">
+<option data-bm="Isu teknikal / Paparan aplikasi" data-en="Technical issue / App display" value="Technical issue">Isu teknikal / Paparan aplikasi</option>
+<option data-bm="Akaun / Pengaktifan lesen" data-en="Account / Licence activation" value="Account or licence activation">Akaun / Pengaktifan lesen</option>
+<option data-bm="Pembelian / Pesanan Shopee" data-en="Purchase / Shopee order" value="Purchase or Shopee order">Pembelian / Pesanan Shopee</option>
+<option data-bm="Maklum balas / Cadangan" data-en="Feedback / Suggestion" value="Feedback or suggestion">Maklum balas / Cadangan</option>
+<option data-bm="Pertanyaan lain" data-en="Other enquiry" value="Other enquiry">Pertanyaan lain</option>
 </select>
 </div>
 <div class="field">
-<label for="email" data-en="Email address" data-bm="Alamat e-mel">Email address</label>
-<input id="email" name="email" type="email" placeholder="you@example.com" data-placeholder-en="you@example.com" data-placeholder-bm="nama@contoh.com" required autocomplete="email">
+<label data-bm="Alamat e-mel" data-en="Email address" for="email">Email address</label>
+<input autocomplete="email" data-placeholder-bm="nama@contoh.com" data-placeholder-en="you@example.com" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
 </div>
 <div class="field">
-<label for="orderRef" data-en="Order ID / Access key (optional)" data-bm="ID pesanan / Kod akses (pilihan)">ID pesanan / Kod akses (pilihan)</label>
-<input id="orderRef" name="orderRef" type="text" maxlength="120" autocomplete="off" placeholder="Shopee order ID / access key" data-placeholder-en="Shopee order ID / access key" data-placeholder-bm="ID pesanan Shopee / kod akses">
+<label data-bm="ID pesanan / Kod akses (pilihan)" data-en="Order ID / Access key (optional)" for="orderRef">ID pesanan / Kod akses (pilihan)</label>
+<input autocomplete="off" data-placeholder-bm="ID pesanan Shopee / kod akses" data-placeholder-en="Shopee order ID / access key" id="orderRef" maxlength="120" name="orderRef" placeholder="Shopee order ID / access key" type="text"/>
 </div>
 <div class="field">
-<label for="description" data-en="Description" data-bm="Penerangan">Penerangan</label>
-<textarea id="description" name="message" required maxlength="3000" placeholder="Describe your issue or feedback..." data-placeholder-en="Describe your issue or feedback..." data-placeholder-bm="Terangkan isu atau maklum balas anda..."></textarea>
+<label data-bm="Penerangan" data-en="Description" for="description">Penerangan</label>
+<textarea data-placeholder-bm="Terangkan isu atau maklum balas anda..." data-placeholder-en="Describe your issue or feedback..." id="description" maxlength="3000" name="message" placeholder="Describe your issue or feedback..." required=""></textarea>
 </div>
 <div class="field">
-<label for="attachment" data-en="Attach screenshot (optional)" data-bm="Sertakan tangkap layar (pilihan)">Attach screenshot (optional)</label>
+<label data-bm="Sertakan tangkap layar (pilihan)" data-en="Attach screenshot (optional)" for="attachment">Attach screenshot (optional)</label>
 <div class="filebox">
-<input id="attachment" name="attachment" type="file" accept="image/png,image/jpeg,image/webp">
-<p class="hint" data-en="PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents." data-bm="PNG, JPG atau WEBP. Maksimum 5 MB. Jangan sertakan kata laluan atau dokumen perubatan sulit.">PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents.</p>
-<div class="file-name" id="fileName" data-en="No screenshot selected" data-bm="Tiada tangkap layar dipilih">No screenshot selected</div>
+<input accept="image/png,image/jpeg,image/webp" id="attachment" name="attachment" type="file"/>
+<p class="hint" data-bm="PNG, JPG atau WEBP. Maksimum 5 MB. Jangan sertakan kata laluan atau dokumen perubatan sulit." data-en="PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents.">PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents.</p>
+<div class="file-name" data-bm="Tiada tangkap layar dipilih" data-en="No screenshot selected" id="fileName">No screenshot selected</div>
 </div>
 </div>
 <div class="field">
-<label data-en="Personal data notice and consent" data-bm="Notis dan persetujuan data peribadi">Personal data notice and consent</label>
+<label data-bm="Notis dan persetujuan data peribadi" data-en="Personal data notice and consent">Personal data notice and consent</label>
 <div class="consent">
-<input id="consent" name="consent" type="checkbox" value="on" required>
-<label for="consent" style="font-weight:500;margin:0" data-en="I confirm that I have read the Privacy Notice and agree to Teman Kasih Care Services collecting and using the information I provide to respond to and manage this support request." data-bm="Saya mengesahkan bahawa saya telah membaca Notis Privasi dan bersetuju Teman Kasih Care Services mengumpul dan menggunakan maklumat yang saya berikan untuk menjawab dan mengurus permintaan sokongan ini.">I confirm that I have read the Privacy Notice and agree to Teman Kasih Care Services collecting and using the information I provide to respond to and manage this support request.</label>
+<input id="consent" name="consent" required="" type="checkbox" value="on"/>
+<label data-bm="Saya mengesahkan bahawa saya telah membaca Notis Privasi dan bersetuju Teman Kasih Care Services mengumpul dan menggunakan maklumat yang saya berikan untuk menjawab dan mengurus permintaan sokongan ini." data-en="I confirm that I have read the Privacy Notice and agree to Teman Kasih Care Services collecting and using the information I provide to respond to and manage this support request." for="consent" style="font-weight:500;margin:0">I confirm that I have read the Privacy Notice and agree to Teman Kasih Care Services collecting and using the information I provide to respond to and manage this support request.</label>
 </div>
-<p class="hint"><a class="privacy-link" href="privacy.html" target="_blank" rel="noopener" data-en="Read the Privacy Notice" data-bm="Baca Notis Privasi">Read the Privacy Notice</a></p>
+<p class="hint"><a class="privacy-link" data-bm="Baca Notis Privasi" data-en="Read the Privacy Notice" href="privacy.html" rel="noopener" target="_blank">Read the Privacy Notice</a></p>
 </div>
-<div class="prototype" data-en="Your request will be emailed to our support team. We do not send automatic confirmation emails to customers." data-bm="Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan.">Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan.</div>
+<div class="prototype" data-bm="Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan." data-en="Your request will be emailed to our support team. We do not send automatic confirmation emails to customers.">Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan.</div>
 <div class="actions">
-<button class="submit" id="submitButton" type="submit" data-en="Send support request" data-bm="Hantar permintaan sokongan">Hantar permintaan sokongan</button>
-<button class="secondary" type="reset" data-en="Clear form" data-bm="Kosongkan borang">Kosongkan borang</button>
+<button class="submit" data-bm="Hantar permintaan sokongan" data-en="Send support request" id="submitButton" type="submit">Hantar permintaan sokongan</button>
+<button class="secondary" data-bm="Kosongkan borang" data-en="Clear form" type="reset">Kosongkan borang</button>
 </div>
-<div class="modal" id="confirmation" role="status" aria-live="polite"></div>
+<div aria-live="polite" class="modal" id="confirmation" role="status"></div>
 </form>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><div class="brand-name" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p>Malaysian software company developing practical digital applications.</p><p><strong>By Malaysians, For Malaysians.</strong></p><p>SSM Registration No. AS0517732-W</p></div>
-<div><h3 data-en="Explore" data-bm="Terokai">Explore</h3><a href="about.html" data-en="About Us" data-bm="Mengenai Kami">About Us</a><a href="products.html" data-en="Our Products" data-bm="Produk Kami">Our Products</a><a href="faq.html">Frequently Asked Questions</a><a href="contact.html" data-en="Contact Us" data-bm="Hubungi Kami">Contact Us</a></div>
-<div><h3 data-en="Legal & Support" data-bm="Perundangan & Sokongan">Legal & Support</h3><a href="privacy.html">Privacy Notice</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
-</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v19</span></div>
+<div><div class="brand-name" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p data-en="Malaysian software company developing practical digital applications." data-ms="Syarikat perisian Malaysia yang membangunkan aplikasi digital praktikal.">Malaysian software company developing practical digital applications.</p><p><strong data-en="By Malaysians, For Malaysians." data-ms="Oleh Rakyat Malaysia, Untuk Rakyat Malaysia.">By Malaysians, For Malaysians.</strong></p><p data-en="SSM Registration No. AS0517732-W" data-ms="No. Pendaftaran SSM: AS0517732-W">SSM Registration No. AS0517732-W</p></div>
+<div><h3 data-bm="Terokai" data-en="Explore">Explore</h3><a data-bm="Mengenai Kami" data-en="About Us" href="about.html">About Us</a><a data-bm="Produk Kami" data-en="Our Products" href="products.html">Our Products</a><a href="faq.html" data-en="Frequently Asked Questions" data-bm="Soalan Lazim">Frequently Asked Questions</a><a data-bm="Hubungi Kami" data-en="Contact Us" href="contact.html">Contact Us</a></div>
+<div><h3 data-bm="Perundangan &amp; Sokongan" data-en="Legal &amp; Support">Legal &amp; Support</h3><a href="privacy.html" data-en="Privacy Notice" data-bm="Notis Privasi">Privacy Notice</a><a href="terms.html" data-en="Terms &amp; Conditions" data-bm="Terma &amp; Syarat">Terms &amp; Conditions</a><a href="disclaimer.html" data-en="Disclaimer" data-bm="Penafian">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
+</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v20</span></div>
 </div></footer>
 </div>
 <script>
@@ -216,26 +235,15 @@ form.addEventListener("reset", () => {
   statusBox.classList.remove("show");
   setTimeout(() => { fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected"; }, 0);
 });
-function setLang(nextLang) {
-  lang = nextLang;
-  document.documentElement.lang = nextLang;
-  document.querySelectorAll("[data-en][data-bm]").forEach(el => { el.textContent = el.dataset[nextLang]; });
-  document.querySelectorAll("[data-placeholder-en][data-placeholder-bm]").forEach(el => { el.placeholder = el.dataset["placeholder" + (nextLang === "bm" ? "Bm" : "En")]; });
-  document.querySelectorAll("option[data-en][data-bm]").forEach(el => { el.textContent = el.dataset[nextLang]; });
-  const fileLabel = document.getElementById("fileName");
-  if (fileLabel && !fileInput.files.length) fileLabel.textContent = fileLabel.dataset[nextLang];
-  const menuToggle = document.querySelector(".menu-toggle");
-  if (menuToggle) menuToggle.textContent = nextLang === "bm" ? "Menu" : "Menu";
-  document.getElementById("en").classList.toggle("active", nextLang === "en");
-  document.getElementById("bm").classList.toggle("active", nextLang === "bm");
-  document.getElementById("formLanguage").value = nextLang;
-  submitButton.textContent = nextLang === "bm" ? "Hantar permintaan sokongan" : "Send support request";
-}
-document.getElementById("en").addEventListener("click", () => setLang("en"));
-document.getElementById("bm").addEventListener("click", () => setLang("bm"));
-let preferredContactLanguage = "bm";
-try { preferredContactLanguage = localStorage.getItem("tkc-language") === "en" ? "en" : "bm"; } catch (error) {}
-setLang(preferredContactLanguage);
+// Shared site.js owns EN/BM switching. Keep form submission language in sync.
+try { lang = localStorage.getItem("tkc-language") === "en" ? "en" : "bm"; } catch (error) {}
+document.getElementById("formLanguage").value = lang;
+document.addEventListener("tkc:languagechange", (event) => {
+  lang = event.detail.language === "en" ? "en" : "bm";
+  document.getElementById("formLanguage").value = lang;
+  submitButton.textContent = lang === "bm" ? "Hantar permintaan sokongan" : "Send support request";
+  if (!fileInput.files.length) fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected";
+});
 </script>
 <script>
 (function(){
@@ -248,6 +256,5 @@ setLang(preferredContactLanguage);
   });
 })();
 </script>
-
 <script src="site.js"></script>
 </body></html>
