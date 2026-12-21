@@ -184,80 +184,98 @@ function initTKCSupportWidget() {
 
     // Draggable launcher: pointer events cover modern touch + mouse; touch/mouse
     // listeners are retained as a fallback for browsers without Pointer Events.
-    const POSITION_KEY = 'tkc_support_launcher_position_v1';
+    const POSITION_KEY = 'tkc_support_launcher_position_v2';
     const EDGE_PADDING = 12;
+    const TOP_CLEARANCE = 76;
+    const BOTTOM_CLEARANCE = 20;
     const DRAG_THRESHOLD = 8;
     let dragState = null;
     let suppressNextClick = false;
     let suppressClickTimer = null;
+    let savedPosition = null;
 
-    function viewportSize() {
-      return { width: Math.round(window.innerWidth), height: Math.round(window.innerHeight) };
+    function visibleViewport() {
+      const vv = window.visualViewport;
+      return {
+        left: vv ? vv.offsetLeft : 0,
+        top: vv ? vv.offsetTop : 0,
+        width: vv ? vv.width : window.innerWidth,
+        height: vv ? vv.height : window.innerHeight
+      };
     }
     function clamp(value, min, max) {
       return Math.min(Math.max(value, min), Math.max(min, max));
     }
     function launcherBounds() {
       const rect = launcher.getBoundingClientRect();
-      const view = viewportSize();
+      const view = visibleViewport();
       return {
-        width: rect.width,
-        height: rect.height,
-        maxX: Math.max(EDGE_PADDING, view.width - rect.width - EDGE_PADDING),
-        maxY: Math.max(EDGE_PADDING, view.height - rect.height - EDGE_PADDING)
+        rect,
+        view,
+        minX: view.left + EDGE_PADDING,
+        maxX: Math.max(view.left + EDGE_PADDING, view.left + view.width - rect.width - EDGE_PADDING),
+        minY: view.top + TOP_CLEARANCE,
+        maxY: Math.max(view.top + TOP_CLEARANCE, view.top + view.height - rect.height - BOTTOM_CLEARANCE)
       };
     }
-    function setLauncherPosition(x, y, save) {
+    function applyPosition(x, y, dragging) {
       const bounds = launcherBounds();
-      const left = clamp(x, EDGE_PADDING, bounds.maxX);
-      const top = clamp(y, EDGE_PADDING, bounds.maxY);
+      const left = clamp(x, bounds.minX, bounds.maxX);
+      const top = clamp(y, bounds.minY, bounds.maxY);
       launcher.classList.add('is-positioned');
-      launcher.style.left = left + 'px';
-      launcher.style.top = top + 'px';
-      if (save) {
-        try {
-          const view = viewportSize();
-          localStorage.setItem(POSITION_KEY, JSON.stringify({ x: left, y: top, width: view.width, height: view.height }));
-        } catch (error) {}
+      launcher.classList.toggle('is-dragging', !!dragging);
+      launcher.style.setProperty('left', left + 'px', 'important');
+      launcher.style.setProperty('top', top + 'px', 'important');
+      launcher.style.setProperty('right', 'auto', 'important');
+      launcher.style.setProperty('bottom', 'auto', 'important');
+      return { left, top, bounds };
+    }
+    function storePosition(left, top, edge) {
+      const bounds = launcherBounds();
+      const available = Math.max(1, bounds.maxY - bounds.minY);
+      const topRatio = clamp((top - bounds.minY) / available, 0, 1);
+      savedPosition = { edge, topRatio };
+      try { localStorage.setItem(POSITION_KEY, JSON.stringify(savedPosition)); } catch (error) {}
+    }
+    function restorePosition() {
+      let saved = savedPosition;
+      try { saved = JSON.parse(localStorage.getItem(POSITION_KEY) || 'null'); } catch (error) { saved = null; }
+      if (!saved || !['left', 'right'].includes(saved.edge) || !Number.isFinite(saved.topRatio)) {
+        savedPosition = null;
+        return;
       }
+      savedPosition = { edge: saved.edge, topRatio: clamp(saved.topRatio, 0, 1) };
+      const bounds = launcherBounds();
+      const top = bounds.minY + (bounds.maxY - bounds.minY) * savedPosition.topRatio;
+      const left = savedPosition.edge === 'left' ? bounds.minX : bounds.maxX;
+      applyPosition(left, top, false);
     }
-    function clearSavedLauncherPosition() {
-      try { localStorage.removeItem(POSITION_KEY); } catch (error) {}
-      launcher.classList.remove('is-positioned');
-      launcher.style.left = '';
-      launcher.style.top = '';
-    }
-    function restoreLauncherPosition() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(POSITION_KEY) || 'null');
-        const view = viewportSize();
-        if (!saved || saved.width !== view.width || saved.height !== view.height ||
-            !Number.isFinite(saved.x) || !Number.isFinite(saved.y)) {
-          if (saved) localStorage.removeItem(POSITION_KEY);
-          return;
-        }
-        setLauncherPosition(saved.x, saved.y, false);
-      } catch (error) {
-        clearSavedLauncherPosition();
-      }
-    }
-    function dragStart(clientX, clientY, pointerId, inputType) {
-      if (panel.classList.contains('is-open')) return;
+    function dragStart(clientX, clientY, pointerId, inputType, event) {
+      if (panel.classList.contains('is-open') || dragState) return;
       const rect = launcher.getBoundingClientRect();
       dragState = {
         startX: clientX, startY: clientY,
         originX: rect.left, originY: rect.top,
         pointerId, inputType, moved: false
       };
+      if (inputType === 'pointer' && event && event.pointerId !== undefined) {
+        // Capture only after the drag threshold is crossed, preserving ordinary taps.
+      }
     }
     function dragMove(clientX, clientY, event) {
       if (!dragState) return;
       const dx = clientX - dragState.startX;
       const dy = clientY - dragState.startY;
       if (!dragState.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-      dragState.moved = true;
+      if (!dragState.moved) {
+        dragState.moved = true;
+        launcher.classList.add('is-dragging');
+        if (dragState.inputType === 'pointer' && event && event.pointerId !== undefined) {
+          try { launcher.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      }
       if (event && event.cancelable) event.preventDefault();
-      setLauncherPosition(dragState.originX + dx, dragState.originY + dy, false);
+      applyPosition(dragState.originX + dx, dragState.originY + dy, true);
     }
     function dragEnd() {
       if (!dragState) return;
@@ -266,57 +284,57 @@ function initTKCSupportWidget() {
       if (!finished.moved) return;
       const bounds = launcherBounds();
       const rect = launcher.getBoundingClientRect();
-      const view = viewportSize();
-      const currentX = clamp(rect.left, EDGE_PADDING, bounds.maxX);
-      const currentY = clamp(rect.top, EDGE_PADDING, bounds.maxY);
-      // Snap to the nearest horizontal edge while preserving the vertical position.
-      const snapX = currentX + rect.width / 2 < view.width / 2
-        ? EDGE_PADDING : bounds.maxX;
-      setLauncherPosition(snapX, currentY, true);
+      const x = clamp(rect.left, bounds.minX, bounds.maxX);
+      const y = clamp(rect.top, bounds.minY, bounds.maxY);
+      const edge = (x + rect.width / 2) < (bounds.view.left + bounds.view.width / 2) ? 'left' : 'right';
+      const finalX = edge === 'left' ? bounds.minX : bounds.maxX;
+      const finalPosition = applyPosition(finalX, y, false);
+      storePosition(finalPosition.left, finalPosition.top, edge);
       suppressNextClick = true;
       if (suppressClickTimer) clearTimeout(suppressClickTimer);
-      suppressClickTimer = setTimeout(() => { suppressNextClick = false; }, 350);
+      suppressClickTimer = setTimeout(() => { suppressNextClick = false; }, 450);
     }
 
     if (typeof window.PointerEvent === 'function') {
       launcher.addEventListener('pointerdown', event => {
         if (event.button !== undefined && event.button !== 0) return;
-        dragStart(event.clientX, event.clientY, event.pointerId, 'pointer');
-        try { launcher.setPointerCapture(event.pointerId); } catch (error) {}
+        dragStart(event.clientX, event.clientY, event.pointerId, 'pointer', event);
+        if (dragState) { try { launcher.setPointerCapture(event.pointerId); } catch (error) {} }
       });
-      launcher.addEventListener('pointermove', event => {
-        if (dragState && dragState.pointerId === event.pointerId) dragMove(event.clientX, event.clientY, event);
+      window.addEventListener('pointermove', event => {
+        if (dragState && dragState.inputType === 'pointer' && dragState.pointerId === event.pointerId) {
+          dragMove(event.clientX, event.clientY, event);
+        }
+      }, { passive: false });
+      window.addEventListener('pointerup', event => {
+        if (dragState && dragState.inputType === 'pointer' && dragState.pointerId === event.pointerId) dragEnd();
       });
-      launcher.addEventListener('pointerup', event => {
-        if (dragState && dragState.pointerId === event.pointerId) dragEnd();
+      window.addEventListener('pointercancel', event => {
+        if (dragState && dragState.inputType === 'pointer' && dragState.pointerId === event.pointerId) dragEnd();
       });
-      launcher.addEventListener('pointercancel', dragEnd);
-      launcher.addEventListener('lostpointercapture', dragEnd);
-    }
-    // Explicit touch handlers also cover older mobile browsers. Modern browsers
-    // already in a pointer gesture ignore these duplicate compatibility events.
-    launcher.addEventListener('touchstart', event => {
-      if (dragState || event.touches.length !== 1) return;
-      const touch = event.touches[0];
-      dragStart(touch.clientX, touch.clientY, touch.identifier, 'touch');
-    }, { passive: true });
-    launcher.addEventListener('touchmove', event => {
-      if (!dragState || dragState.inputType !== 'touch' || event.touches.length !== 1) return;
-      const touch = event.touches[0];
-      dragMove(touch.clientX, touch.clientY, event);
-    }, { passive: false });
-    launcher.addEventListener('touchend', () => { if (dragState && dragState.inputType === 'touch') dragEnd(); }, { passive: true });
-    launcher.addEventListener('touchcancel', () => { if (dragState && dragState.inputType === 'touch') dragEnd(); }, { passive: true });
-    if (typeof window.PointerEvent !== 'function') {
+    } else {
+      // Legacy touch and mouse fallback for browsers without Pointer Events.
+      launcher.addEventListener('touchstart', event => {
+        if (event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        dragStart(touch.clientX, touch.clientY, touch.identifier, 'touch', event);
+      }, { passive: true });
+      window.addEventListener('touchmove', event => {
+        if (!dragState || dragState.inputType !== 'touch' || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        dragMove(touch.clientX, touch.clientY, event);
+      }, { passive: false });
+      window.addEventListener('touchend', () => { if (dragState && dragState.inputType === 'touch') dragEnd(); }, { passive: true });
+      window.addEventListener('touchcancel', () => { if (dragState && dragState.inputType === 'touch') dragEnd(); }, { passive: true });
       launcher.addEventListener('mousedown', event => {
-        if (event.button !== 0 || dragState) return;
-        dragStart(event.clientX, event.clientY, null, 'mouse');
+        if (event.button === 0) dragStart(event.clientX, event.clientY, null, 'mouse', event);
       });
       window.addEventListener('mousemove', event => {
         if (dragState && dragState.inputType === 'mouse') dragMove(event.clientX, event.clientY, event);
       });
       window.addEventListener('mouseup', () => { if (dragState && dragState.inputType === 'mouse') dragEnd(); });
     }
+
     launcher.addEventListener('click', event => {
       if (suppressNextClick) {
         suppressNextClick = false;
@@ -327,12 +345,23 @@ function initTKCSupportWidget() {
       }
       panel.classList.contains('is-open') ? close() : open();
     });
-    restoreLauncherPosition();
-    window.addEventListener('resize', () => {
-      // A changed viewport (rotation, split-screen or browser resize) resets safely.
-      clearSavedLauncherPosition();
-    }, { passive: true });
-    window.addEventListener('orientationchange', clearSavedLauncherPosition, { passive: true });
+
+    // Restore the saved edge and relative vertical position on every page load.
+    restorePosition();
+    let viewportRefreshQueued = false;
+    function refreshForViewportChange() {
+      if (viewportRefreshQueued || dragState) return;
+      viewportRefreshQueued = true;
+      requestAnimationFrame(() => {
+        viewportRefreshQueued = false;
+        if (savedPosition) restorePosition();
+      });
+    }
+    // Mobile browser chrome changes the visual viewport while scrolling. Reposition;
+    // do not clear the saved position or hide the launcher.
+    window.addEventListener('resize', refreshForViewportChange, { passive: true });
+    window.addEventListener('orientationchange', refreshForViewportChange, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', refreshForViewportChange, { passive: true });
 
     panel.querySelector('.tkc-chat-close').addEventListener('click', close);
     panel.querySelector('.tkc-chat-reset').addEventListener('click', reset);

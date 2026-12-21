@@ -266,3 +266,55 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
   left: auto;
   top: auto;
 }
+
+
+/* Website v18: persistent viewport-level support launcher and drawer. */
+#tkcSupportLauncher.tkc-chat-launcher {
+  position: fixed !important;
+  left: auto;
+  top: auto;
+  right: 16px !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 99999 !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+  will-change: transform;
+  transition: left .16s ease, top .16s ease, box-shadow .18s ease;
+}
+#tkcSupportLauncher.tkc-chat-launcher.is-positioned {
+  right: auto !important;
+  bottom: auto !important;
+}
+#tkcSupportLauncher.tkc-chat-launcher.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+#tkcSupportPanel.tkc-chat-panel {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 100000 !important;
+  max-height: min(590px, calc(100dvh - 110px - env(safe-area-inset-bottom, 0px)));
+}
+@media (max-width: 480px) {
+  #tkcSupportLauncher.tkc-chat-launcher {
+    right: 16px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #tkcSupportPanel.tkc-chat-panel {
+    right: 14px !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - 28px);
+    max-height: min(590px, calc(100dvh - 92px - env(safe-area-inset-bottom, 0px)));
+  }
+}
+#tkcSupportLauncher.tkc-chat-launcher:hover {
+  transform: none !important;
+}

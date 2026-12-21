@@ -70,8 +70,8 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html" aria-label="Teman Kasih Care home"><img class="brand-logo" src="temankasihcare-logo.png" alt="Teman Kasih Care logo"><span><span class="brand-name">TEMAN KASIH CARE SERVICES</span><span class="brand-tag">BY MALAYSIANS, FOR MALAYSIANS</span></span></a>
 <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="lang-option">EN</button><button type="button" data-lang="ms" class="lang-option">BM</button></div><div class="theme-switch" role="group" aria-label="Appearance"><button type="button" class="theme-option" data-theme-choice="light">Day</button><button type="button" class="theme-option" data-theme-choice="dark">Dark</button></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
-<nav class="nav-links" id="mainNav"><a href="index.html" aria-current="page">Home</a><a href="about.html" >About Us</a><a href="products.html" >Our Products</a><a href="faq.html" >FAQ</a><a href="contact.html">Contact Us</a></nav>
-<a class="nav-cta" href="products.html">Explore Products</a></div></header>
+<nav class="nav-links" id="mainNav"><a href="index.html" aria-current="page" data-en="Home" data-bm="Utama">Home</a><a href="about.html"  data-en="About Us" data-bm="Mengenai Kami">About Us</a><a href="products.html"  data-en="Our Products" data-bm="Produk Kami">Our Products</a><a href="faq.html"  data-en="FAQ" data-bm="Soalan Lazim">FAQ</a><a href="contact.html" data-en="Contact Us" data-bm="Hubungi Kami">Contact Us</a></nav>
+<a class="nav-cta" href="products.html" data-en="Explore Products" data-bm="Lihat Produk">Explore Products</a></div></header>
 <section class="hero">
 <div class="kicker" data-en="CUSTOMER SUPPORT" data-bm="SOKONGAN PELANGGAN">CUSTOMER SUPPORT</div>
 <h1 data-en="How can we help you?" data-bm="Bagaimana kami boleh membantu anda?">How can we help you?</h1>
@@ -84,7 +84,7 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 <form id="supportForm" novalidate>
 <input type="hidden" name="language" id="formLanguage" value="bm">
 <div class="field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-<label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+<label for="website" data-en="Leave this field empty" data-bm="Biarkan ruangan ini kosong">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
 </div>
 <h2 data-en="Submit a support request" data-bm="Hantar permintaan sokongan">Submit a support request</h2>
 <div class="field">
@@ -95,37 +95,37 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 <option value="MyGig">MyGig</option>
 <option value="MyMessenger">MyMessenger</option>
 <option value="MyKucing">MyKucing</option>
-<option value="Other">Other / Lain-lain</option>
+<option value="Other" data-en="Other" data-bm="Lain-lain">Other</option>
 </select>
 </div>
 <div class="field">
-<label for="topic">Topik / Topic</label>
+<label for="topic" data-en="Topic" data-bm="Topik">Topik</label>
 <select id="topic" name="topic" required>
-<option value="Technical issue">Isu teknikal / Paparan aplikasi — Technical issue / App display</option>
-<option value="Account or licence activation">Akaun / Pengaktifan lesen — Account / Licence activation</option>
-<option value="Purchase or Shopee order">Pembelian / Pesanan Shopee — Purchase / Shopee order</option>
-<option value="Feedback or suggestion">Maklum balas / Cadangan — Feedback / Suggestion</option>
-<option value="Other enquiry">Pertanyaan lain — Other enquiry</option>
+<option value="Technical issue" data-en="Technical issue / App display" data-bm="Isu teknikal / Paparan aplikasi">Isu teknikal / Paparan aplikasi</option>
+<option value="Account or licence activation" data-en="Account / Licence activation" data-bm="Akaun / Pengaktifan lesen">Akaun / Pengaktifan lesen</option>
+<option value="Purchase or Shopee order" data-en="Purchase / Shopee order" data-bm="Pembelian / Pesanan Shopee">Pembelian / Pesanan Shopee</option>
+<option value="Feedback or suggestion" data-en="Feedback / Suggestion" data-bm="Maklum balas / Cadangan">Maklum balas / Cadangan</option>
+<option value="Other enquiry" data-en="Other enquiry" data-bm="Pertanyaan lain">Pertanyaan lain</option>
 </select>
 </div>
 <div class="field">
 <label for="email" data-en="Email address" data-bm="Alamat e-mel">Email address</label>
-<input id="email" name="email" type="email" placeholder="nama@contoh.com / you@example.com" required autocomplete="email">
+<input id="email" name="email" type="email" placeholder="you@example.com" data-placeholder-en="you@example.com" data-placeholder-bm="nama@contoh.com" required autocomplete="email">
 </div>
 <div class="field">
 <label for="orderRef" data-en="Order ID / Access key (optional)" data-bm="ID pesanan / Kod akses (pilihan)">ID pesanan / Kod akses (pilihan)</label>
-<input id="orderRef" name="orderRef" type="text" maxlength="120" autocomplete="off" placeholder="Shopee order ID / access key">
+<input id="orderRef" name="orderRef" type="text" maxlength="120" autocomplete="off" placeholder="Shopee order ID / access key" data-placeholder-en="Shopee order ID / access key" data-placeholder-bm="ID pesanan Shopee / kod akses">
 </div>
 <div class="field">
-<label for="description">Penerangan / Description</label>
-<textarea id="description" name="message" required maxlength="3000" placeholder="Terangkan isu atau maklum balas anda... / Describe your issue or feedback..."></textarea>
+<label for="description" data-en="Description" data-bm="Penerangan">Penerangan</label>
+<textarea id="description" name="message" required maxlength="3000" placeholder="Describe your issue or feedback..." data-placeholder-en="Describe your issue or feedback..." data-placeholder-bm="Terangkan isu atau maklum balas anda..."></textarea>
 </div>
 <div class="field">
 <label for="attachment" data-en="Attach screenshot (optional)" data-bm="Sertakan tangkap layar (pilihan)">Attach screenshot (optional)</label>
 <div class="filebox">
 <input id="attachment" name="attachment" type="file" accept="image/png,image/jpeg,image/webp">
 <p class="hint" data-en="PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents." data-bm="PNG, JPG atau WEBP. Maksimum 5 MB. Jangan sertakan kata laluan atau dokumen perubatan sulit.">PNG, JPG or WEBP. Maximum 5 MB. Do not attach passwords or sensitive medical documents.</p>
-<div class="file-name" id="fileName">No screenshot selected</div>
+<div class="file-name" id="fileName" data-en="No screenshot selected" data-bm="Tiada tangkap layar dipilih">No screenshot selected</div>
 </div>
 </div>
 <div class="field">
@@ -146,9 +146,9 @@ header .brand-mark{width:40px;height:40px;flex-basis:40px}
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
 <div><div class="brand-name" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p>Malaysian software company developing practical digital applications.</p><p><strong>By Malaysians, For Malaysians.</strong></p><p>SSM Registration No. AS0517732-W</p></div>
-<div><h3>Explore</h3><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="faq.html">Frequently Asked Questions</a><a href="contact.html">Contact Us</a></div>
-<div><h3>Legal & Support</h3><a href="privacy.html">Privacy Notice</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
-</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v10</span></div>
+<div><h3 data-en="Explore" data-bm="Terokai">Explore</h3><a href="about.html" data-en="About Us" data-bm="Mengenai Kami">About Us</a><a href="products.html" data-en="Our Products" data-bm="Produk Kami">Our Products</a><a href="faq.html">Frequently Asked Questions</a><a href="contact.html" data-en="Contact Us" data-bm="Hubungi Kami">Contact Us</a></div>
+<div><h3 data-en="Legal & Support" data-bm="Perundangan & Sokongan">Legal & Support</h3><a href="privacy.html">Privacy Notice</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
+</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v18</span></div>
 </div></footer>
 </div>
 <script>
@@ -162,10 +162,10 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files[0];
-  fileName.textContent = file ? file.name : "No screenshot selected";
+  fileName.textContent = file ? file.name : (lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected");
   if (file && file.size > MAX_FILE_BYTES) {
     fileInput.value = "";
-    fileName.textContent = "No screenshot selected";
+    fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected";
     showStatus(lang === "bm" ? "Fail melebihi had 5 MB. Sila pilih imej yang lebih kecil." : "The file exceeds 5 MB. Please choose a smaller image.", false);
   }
 });
@@ -202,7 +202,7 @@ form.addEventListener("submit", async (event) => {
       ? `Permintaan sokongan berjaya dihantar kepada pasukan kami. Rujukan: ${result.reference}. Tiada e-mel pengesahan automatik dihantar kepada anda.`
       : `Your support request was sent to our team. Reference: ${result.reference}. No automatic confirmation email was sent to you.`;
     form.reset();
-    fileName.textContent = "No screenshot selected";
+    fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected";
     document.getElementById("formLanguage").value = lang;
     showStatus(message, true);
   } catch (error) {
@@ -214,12 +214,18 @@ form.addEventListener("submit", async (event) => {
 });
 form.addEventListener("reset", () => {
   statusBox.classList.remove("show");
-  setTimeout(() => { fileName.textContent = "No screenshot selected"; }, 0);
+  setTimeout(() => { fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected"; }, 0);
 });
 function setLang(nextLang) {
   lang = nextLang;
   document.documentElement.lang = nextLang;
-  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[nextLang]; });
+  document.querySelectorAll("[data-en][data-bm]").forEach(el => { el.textContent = el.dataset[nextLang]; });
+  document.querySelectorAll("[data-placeholder-en][data-placeholder-bm]").forEach(el => { el.placeholder = el.dataset["placeholder" + (nextLang === "bm" ? "Bm" : "En")]; });
+  document.querySelectorAll("option[data-en][data-bm]").forEach(el => { el.textContent = el.dataset[nextLang]; });
+  const fileLabel = document.getElementById("fileName");
+  if (fileLabel && !fileInput.files.length) fileLabel.textContent = fileLabel.dataset[nextLang];
+  const menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) menuToggle.textContent = nextLang === "bm" ? "Menu" : "Menu";
   document.getElementById("en").classList.toggle("active", nextLang === "en");
   document.getElementById("bm").classList.toggle("active", nextLang === "bm");
   document.getElementById("formLanguage").value = nextLang;
@@ -227,7 +233,9 @@ function setLang(nextLang) {
 }
 document.getElementById("en").addEventListener("click", () => setLang("en"));
 document.getElementById("bm").addEventListener("click", () => setLang("bm"));
-setLang("bm");
+let preferredContactLanguage = "bm";
+try { preferredContactLanguage = localStorage.getItem("tkc-language") === "en" ? "en" : "bm"; } catch (error) {}
+setLang(preferredContactLanguage);
 </script>
 <script>
 (function(){
