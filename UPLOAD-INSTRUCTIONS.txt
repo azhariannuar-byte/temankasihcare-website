@@ -1,25 +1,11 @@
-TEMAN KASIH CARE WEBSITE REBUILD
+TEMAN KASIH CARE WEBSITE — UPLOAD INSTRUCTIONS
 
-UPLOAD TO THE ROOT OF THE EXISTING GITHUB REPOSITORY:
-- index.html
-- about.html
-- products.html
-- mykalori.html
-- faq.html
-- privacy.html
-- terms.html
-- disclaimer.html
-- site.css
-- site.js
+1. Extract the complete ZIP.
+2. Upload and overwrite all 20 files at the root of the existing temankasihcare-website repository.
+3. Do not upload this package to the MyKalori production repository.
+4. Allow the Cloudflare website deployment to finish.
+5. Open the website in a fresh browser session and verify the floating support button on the homepage and at least one inner page.
 
-IMPORTANT:
-- DO NOT upload/replace contact.html. Keep the existing live Contact Us page unchanged.
-- Do not delete the existing contact.html.
-- Overwrite the listed files at repository root when prompted.
-- Keep the support Worker endpoint and existing Cloudflare Worker project unchanged.
-- This package uses root-level site.css and site.js; no assets folder is needed for these files.
-- Purchase buttons remain unavailable/Coming Soon until official Shopee listing URLs are supplied.
+This update changes site.js, site.css, sw.js, README.txt and this instruction file. The nine HTML pages and existing assets are preserved.
 
-After upload, Cloudflare should deploy from the main branch. Test the homepage, internal links,
-stylesheet at /site.css, and the existing contact form. This package does not claim the live
-support form has been tested.
+Service worker cache version: tkc-site-v1.4.6.

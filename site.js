@@ -1,4 +1,7 @@
-(function(){
+/* Teman Kasih Care shared site behaviour. */
+(function () {
+  function initLegacySite() {
+    try {
  const toggle=document.querySelector('.menu-toggle');
  const nav=document.querySelector('#mainNav');
  if(toggle&&nav){toggle.addEventListener('click',function(){const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}
@@ -58,5 +61,166 @@
  function applyTheme(theme){theme=theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',theme);document.body.setAttribute('data-theme',theme);document.querySelectorAll('.theme-option').forEach(b=>{b.classList.toggle('active',b.dataset.themeChoice===theme);b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme));});try{localStorage.setItem('tkc_site_theme',theme);}catch(e){}writeSharedCookie('tkc_site_theme',theme);}
  let savedLang='en',savedTheme='light';try{savedLang=localStorage.getItem('tkc-language')||'en';savedTheme=localStorage.getItem('tkc_site_theme')||'light';}catch(e){}
  const sharedTheme=readCookie('tkc_site_theme');applyTheme(sharedTheme||savedTheme);setLanguage(savedLang);
+    } catch (error) {
+      console.error('[TKC site] Existing site initialisation failed:', error);
+    }
+  }
+
+
+function initTKCSupportWidget() {
+  try {
+    if (!document.body) return;
+    if (document.getElementById('tkcSupportLauncher') || document.getElementById('tkcSupportPanel')) return;
+
+    const supportCopy = {
+      en: {
+        launch: 'Chat with us', title: 'TKC Support',
+        welcome: 'Welcome to Teman Kasih Care Support. Select a topic below and I will show you the relevant instructions.',
+        reset: 'Clear / Reset',
+        topics: [
+          { q: 'Activate Access Key', a: 'After purchasing from our Shopee store (TemanKasihCareServices), open the official activation link provided with your purchase in Safari on iPhone or Chrome on Android. Enter your unique TKC access key to activate access. Each access key can be used only once and is locked to the device used for activation.' },
+          { q: 'Browser Lock Warning', a: 'Each TKC access key is strictly one-time-use and locks to the device used for activation. Activate it on the device you intend to use. Do not open the activation link inside Shopee’s in-app browser or in Private / Incognito mode. Use Safari on iPhone or Chrome on Android.' },
+          { q: 'Add to Home Screen', a: 'iPhone (Safari): 1. Open the app link in Safari. 2. Tap Share, then Add to Home Screen.\n\nAndroid (Chrome): 1. Open the app link in Chrome. 2. Tap Menu (⋮), then Add to Home Screen or Install app if offered.' },
+          { q: 'Didn’t Receive Email', a: 'Check your Spam or Junk folder for an email from support@temankasihcare.com. Also make sure you provided your email address in Shopee’s Message for Seller or Shopee Chat.' },
+          { q: 'Contact Support', a: 'For further assistance, contact our support team. Our team replies within 3–4 working days.' }
+        ]
+      },
+      ms: {
+        launch: 'Bual dengan kami', title: 'Sokongan TKC',
+        welcome: 'Selamat datang ke Sokongan Teman Kasih Care. Pilih topik di bawah untuk melihat panduan yang berkaitan.',
+        reset: 'Mula Semula',
+        topics: [
+          { q: 'Cara aktifkan kunci akses', a: 'Selepas membuat pembelian di kedai Shopee kami (TemanKasihCareServices), buka pautan pengaktifan rasmi yang diberikan bersama pembelian menggunakan Safari pada iPhone atau Chrome pada Android. Masukkan kunci akses TKC unik anda untuk mengaktifkan akses. Setiap kunci akses hanya boleh digunakan sekali dan dikunci kepada peranti yang digunakan semasa pengaktifan.' },
+          { q: 'Amaran browser', a: 'Setiap kunci akses TKC hanya boleh digunakan sekali dan dikunci kepada peranti yang digunakan semasa pengaktifan. Aktifkan pada peranti yang anda ingin gunakan. Jangan buka pautan pengaktifan melalui browser dalam aplikasi Shopee atau mod Private / Incognito. Gunakan Safari pada iPhone atau Chrome pada Android.' },
+          { q: 'Simpan ke Home Screen', a: 'iPhone (Safari): 1. Buka pautan aplikasi dalam Safari. 2. Tekan Share, kemudian Add to Home Screen.\n\nAndroid (Chrome): 1. Buka pautan aplikasi dalam Chrome. 2. Tekan Menu (⋮), kemudian Add to Home Screen atau Install app jika pilihan itu tersedia.' },
+          { q: 'Belum terima emel', a: 'Semak folder Spam atau Junk untuk emel daripada support@temankasihcare.com. Pastikan anda juga telah memberikan alamat emel anda melalui Message for Seller atau Shopee Chat.' },
+          { q: 'Hubungi Sokongan', a: 'Untuk bantuan lanjut, hubungi pasukan sokongan kami. Pasukan kami akan membalas dalam tempoh 3–4 hari bekerja.' }
+        ]
+      }
+    };
+
+    const launcher = document.createElement('button');
+    launcher.id = 'tkcSupportLauncher';
+    launcher.type = 'button';
+    launcher.className = 'tkc-chat-launcher';
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.setAttribute('aria-controls', 'tkcSupportPanel');
+    launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.98L3 21l1.98-5.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span></span>';
+
+    const panel = document.createElement('section');
+    panel.id = 'tkcSupportPanel';
+    panel.className = 'tkc-chat-panel';
+    panel.setAttribute('aria-label', 'TKC Support');
+    panel.setAttribute('aria-hidden', 'true');
+    panel.innerHTML = '<div class="tkc-chat-header"><div class="tkc-chat-heading"></div><button class="tkc-chat-close" type="button" aria-label="Close support chat">×</button></div><div class="tkc-chat-body"><div class="tkc-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="tkc-chat-topics"></div><div class="tkc-chat-footer"><button class="tkc-chat-reset" type="button"></button></div></div>';
+
+    // Append directly to body so the fixed controls are not nested in page sections/cards.
+    document.body.appendChild(launcher);
+    document.body.appendChild(panel);
+
+    const messages = panel.querySelector('.tkc-chat-messages');
+    const topics = panel.querySelector('.tkc-chat-topics');
+
+    function currentLang() {
+      return document.documentElement.lang === 'ms' ? 'ms' : 'en';
+    }
+    function addBubble(text, kind) {
+      const bubble = document.createElement('div');
+      bubble.className = 'tkc-chat-bubble ' + kind;
+      bubble.textContent = text;
+      messages.appendChild(bubble);
+      const body = panel.querySelector('.tkc-chat-body');
+      body.scrollTop = body.scrollHeight;
+    }
+    function render() {
+      const lang = currentLang();
+      const copy = supportCopy[lang];
+      launcher.querySelector('span').textContent = copy.launch;
+      panel.querySelector('.tkc-chat-heading').textContent = copy.title;
+      panel.querySelector('.tkc-chat-reset').textContent = copy.reset;
+      panel.querySelector('.tkc-chat-close').setAttribute('aria-label', lang === 'ms' ? 'Tutup sembang sokongan' : 'Close support chat');
+      topics.replaceChildren();
+      copy.topics.forEach((topic, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tkc-chat-topic';
+        const label = document.createElement('span');
+        label.textContent = topic.q;
+        const arrow = document.createElement('span');
+        arrow.textContent = '›';
+        button.append(label, arrow);
+        button.addEventListener('click', () => {
+          addBubble(topic.q, 'user');
+          addBubble(topic.a, 'bot');
+          if (index === 4) {
+            const link = document.createElement('a');
+            link.className = 'tkc-chat-contact';
+            link.href = 'contact.html';
+            link.textContent = lang === 'ms' ? 'Hubungi Kami' : 'Contact Us';
+            messages.appendChild(link);
+          }
+        });
+        topics.appendChild(button);
+      });
+    }
+    function reset() {
+      messages.replaceChildren();
+      addBubble(supportCopy[currentLang()].welcome, 'bot');
+    }
+    function open() {
+      render();
+      if (!messages.childElementCount) reset();
+      panel.classList.add('is-open');
+      panel.setAttribute('aria-hidden', 'false');
+      launcher.setAttribute('aria-expanded', 'true');
+      panel.querySelector('.tkc-chat-close').focus();
+    }
+    function close() {
+      panel.classList.remove('is-open');
+      panel.setAttribute('aria-hidden', 'true');
+      launcher.setAttribute('aria-expanded', 'false');
+      launcher.focus();
+    }
+
+    launcher.addEventListener('click', () => panel.classList.contains('is-open') ? close() : open());
+    panel.querySelector('.tkc-chat-close').addEventListener('click', close);
+    panel.querySelector('.tkc-chat-reset').addEventListener('click', reset);
+
+    // Observe the existing language system so the widget follows saved or changed language.
+    if (typeof MutationObserver !== 'undefined') {
+      const languageObserver = new MutationObserver(function () {
+        render();
+        if (messages.childElementCount) reset();
+      });
+      languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+
+    render();
+    launcher.dataset.widgetReady = 'true';
+  } catch (error) {
+    // A support-widget failure must not break the rest of the website.
+    console.error('[TKC support widget] Initialization failed:', error);
+  }
+}
+
+  function startTKCSite() {
+    // Start the widget first and independently from the legacy language/theme code.
+    initTKCSupportWidget();
+    initLegacySite();
+    // Re-render after the legacy code has applied the saved language.
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startTKCSite, { once: true });
+  } else {
+    startTKCSite();
+  }
 })();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (error) {
+      console.warn('[TKC site] Service worker registration failed:', error);
+    });
+  });
+}
