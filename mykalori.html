@@ -700,6 +700,12 @@
       document.cookie = "tkc_site_theme=" + encodeURIComponent(theme) + "; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.temankasihcare.com; Secure";
     }
 
+    // Keep this page's data-i18n content in sync with the shared site language state.
+    document.addEventListener("tkc:languagechange", event => {
+      const language = event && event.detail ? event.detail.language : "en";
+      setLang(language);
+    });
+
     (function init() {
       const savedLang = localStorage.getItem("tkc-language") || localStorage.getItem("tkc_site_lang") || "en";
       const cookieTheme = document.cookie.split("; ").find(row => row.startsWith("tkc_site_theme="))?.split("=")[1];

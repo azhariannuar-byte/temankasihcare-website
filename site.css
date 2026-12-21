@@ -334,3 +334,58 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
   white-space: nowrap !important;
   flex-shrink: 0 !important;
 }
+
+
+/* Privacy notice theme tokens: map its local variables to the shared dark palette. */
+:root[data-theme="dark"] {
+  --bg: #0c1410;
+  --surface: #131f19;
+  --soft: #1a2921;
+  --text: #edf5f0;
+  --muted: #a9b9af;
+  --green: #48c982;
+  --green-soft: #1c3328;
+  --border: #2a3c32;
+}
+
+/* Privacy notice bilingual blocks follow the same global EN/BM state as the header. */
+html[lang="en"] .privacy-ms { display: none !important; }
+html[lang="ms"] .privacy-en { display: none !important; }
+html[lang="en"] .privacy-en { display: revert; }
+html[lang="ms"] .privacy-ms { display: revert; }
+
+/* Consistent left-aligned footer on desktop and mobile across all website pages. */
+.site-footer,
+.site-footer .container,
+.site-footer .footer-grid,
+.site-footer .footer-grid > div,
+.site-footer .footer-bottom {
+  text-align: left;
+}
+.site-footer .footer-grid {
+  align-items: start;
+}
+.site-footer .footer-grid > div {
+  align-items: flex-start;
+}
+@media (max-width: 650px) {
+  .site-footer .footer-grid > div:nth-child(2),
+  .site-footer .footer-grid > div:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    row-gap: 4px;
+  }
+  .site-footer a {
+    display: block;
+    width: fit-content;
+    margin: 5px 0;
+    text-align: left;
+  }
+}
+
+html[lang="en"] .site-footer { text-align: left; }
+html[lang="en"] li .privacy-en.en { display: block; }
