@@ -389,3 +389,67 @@ html[lang="ms"] .privacy-ms { display: revert; }
 
 html[lang="en"] .site-footer { text-align: left; }
 html[lang="en"] li .privacy-en.en { display: block; }
+
+
+/* Website v22: legal-page typography follows the Home page scale and family. */
+body.privacy-page,
+body.legal-page {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.privacy-page h1,
+.legal-page .page-hero h1 {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.65;
+  font-weight: 700;
+}
+.privacy-page h2,
+.legal-page .prose h2 {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.65;
+  font-weight: 700;
+}
+.privacy-page h3,
+.legal-page .prose h3 {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 20px;
+  line-height: 1.65;
+  font-weight: 700;
+}
+.privacy-page p,
+.privacy-page li,
+.legal-page .prose p,
+.legal-page .prose li {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.privacy-page .warning-box {
+  background: #fdf8ee;
+  border: 1px solid #eedcb3;
+  color: #5c4310;
+}
+:root[data-theme="dark"] .privacy-page .warning-box,
+body[data-theme="dark"] .privacy-page .warning-box {
+  background: #14261D !important;
+  border: 1px solid #264636 !important;
+  color: #F1F5F9 !important;
+}
+:root[data-theme="dark"] .privacy-page .warning-box p,
+body[data-theme="dark"] .privacy-page .warning-box p,
+:root[data-theme="dark"] .privacy-page .warning-box strong,
+body[data-theme="dark"] .privacy-page .warning-box strong {
+  color: #F1F5F9 !important;
+}
+
+.privacy-page h2 span {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.65;
+  font-weight: 700;
+}
