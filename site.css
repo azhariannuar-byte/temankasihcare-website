@@ -39,6 +39,7 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 .pill{display:inline-flex;align-items:center;border-radius:999px;background:var(--green-soft);color:var(--green);padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.04em}
 .product-card .card-link{margin-top:auto;color:var(--green);font-size:13px;font-weight:800;text-decoration:none}
 .product-card .card-link:hover{text-decoration:underline}
+.product-card .shopee-link{display:flex;box-sizing:border-box;margin-top:12px;width:100%;}
 .callout{background:var(--green-dark);color:#fff;border-radius:26px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .callout p{color:#d0ddd4;margin:8px 0 0}.callout .button{background:#fff;color:var(--green-dark);border-color:#fff;white-space:nowrap}
 .page-hero{padding:64px 0 48px;background:linear-gradient(135deg,#fff,#f1f7f2);border-bottom:1px solid var(--line)}
@@ -452,4 +453,53 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
   font-size: clamp(29px, 4vw, 42px);
   line-height: 1.65;
   font-weight: 700;
+}
+
+
+/* Desktop header: keep the brand, navigation and controls on one clean row. */
+@media (min-width: 769px) {
+  .site-header .container.nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(8px, 1vw, 16px);
+  }
+  .site-header .menu-toggle {
+    display: none !important;
+  }
+  .site-header .brand {
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: max-content;
+  }
+  .site-header .brand > span {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  .site-header .brand-name,
+  .site-header .brand-tag {
+    display: block;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .site-header .language-switch,
+  .site-header .theme-switch {
+    flex: 0 0 auto;
+  }
+  .site-header .nav-links {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 1vw, 16px);
+    white-space: nowrap;
+  }
+  .site-header .nav-links a,
+  .site-header .nav-cta {
+    white-space: nowrap;
+  }
+  .site-header .nav-cta {
+    flex: 0 0 auto;
+  }
 }

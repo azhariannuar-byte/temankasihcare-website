@@ -97,7 +97,7 @@ body{background:var(--bg);color:var(--text)}
 <p class="sub" data-bm="Hantarkan pertanyaan, maklum balas atau isu teknikal anda. Pasukan sokongan kami akan menyemak permintaan anda." data-en="Send us your question, feedback or a technical issue. Our support team will review your request.">Send us your question, feedback or a technical issue. Our support team will review your request.</p>
 <div class="notice">
 <strong data-bm="Sokongan &amp; khidmat selepas jualan" data-en="Support &amp; after-sales service">Support &amp; after-sales service</strong>
-<p data-bm="Masa maklum balas biasa kami ialah 3–4 hari bekerja." data-en="Our usual response time is 3–4 business days.">Our usual response time is 3–4 business days.</p>
+<p data-bm="Kebiasaannya, kami akan memberikan maklum balas dalam tempoh 3 hingga 4 hari bekerja." data-en="Our usual response time is 3–4 business days.">Our usual response time is 3–4 business days.</p>
 </div>
 </section>
 <form id="supportForm" novalidate="">
@@ -114,7 +114,7 @@ body{background:var(--bg);color:var(--text)}
 <option data-bm="MyGig" data-en="MyGig" value="MyGig">MyGig</option>
 <option data-bm="MyMessenger" data-en="MyMessenger" value="MyMessenger">MyMessenger</option>
 <option data-bm="MyKucing" data-en="MyKucing" value="MyKucing">MyKucing</option>
-<option data-bm="Lain-lain" data-en="Other" value="Other">Other</option>
+<option data-bm="Perkara lain" data-en="Other" value="Other">Other</option>
 </select>
 </div>
 <div class="field">
@@ -128,7 +128,7 @@ body{background:var(--bg);color:var(--text)}
 </select>
 </div>
 <div class="field">
-<label data-bm="Alamat e-mel" data-en="Email address" for="email">Email address</label>
+<label data-bm="Alamat emel" data-en="Email address" for="email">Email address</label>
 <input autocomplete="email" data-placeholder-bm="nama@contoh.com" data-placeholder-en="you@example.com" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
 </div>
 <div class="field">
@@ -155,7 +155,7 @@ body{background:var(--bg);color:var(--text)}
 </div>
 <p class="hint"><a class="privacy-link" data-bm="Baca Notis Privasi" data-en="Read the Privacy Notice" href="privacy.html" rel="noopener" target="_blank">Read the Privacy Notice</a></p>
 </div>
-<div class="prototype" data-bm="Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan." data-en="Your request will be emailed to our support team. We do not send automatic confirmation emails to customers.">Permintaan anda akan dihantar melalui e-mel kepada pasukan sokongan kami. Kami tidak menghantar e-mel pengesahan automatik kepada pelanggan.</div>
+<div class="prototype" data-bm="Permintaan anda akan dihantar kepada pasukan sokongan kami melalui emel. Kami tidak menghantar emel pengesahan secara automatik." data-en="Your request will be emailed to our support team. We do not send automatic confirmation emails to customers.">Permintaan anda akan dihantar kepada pasukan sokongan kami melalui emel. Kami tidak menghantar emel pengesahan secara automatik.</div>
 <div class="actions">
 <button class="submit" data-bm="Hantar permintaan sokongan" data-en="Send support request" id="submitButton" type="submit">Hantar permintaan sokongan</button>
 <button class="secondary" data-bm="Kosongkan borang" data-en="Clear form" type="reset">Kosongkan borang</button>
@@ -185,7 +185,7 @@ fileInput.addEventListener("change", () => {
   if (file && file.size > MAX_FILE_BYTES) {
     fileInput.value = "";
     fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected";
-    showStatus(lang === "bm" ? "Fail melebihi had 5 MB. Sila pilih imej yang lebih kecil." : "The file exceeds 5 MB. Please choose a smaller image.", false);
+    showStatus(lang === "bm" ? "Saiz fail melebihi had 5 MB. Sila pilih imej yang lebih kecil." : "The file exceeds 5 MB. Please choose a smaller image.", false);
   }
 });
 
@@ -215,17 +215,17 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(SUPPORT_API, { method: "POST", body: data });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || result.success !== true) {
-      throw new Error(result.message || (lang === "bm" ? "Permintaan tidak dapat dihantar. Sila cuba lagi." : "The request could not be sent. Please try again."));
+      throw new Error(result.message || (lang === "bm" ? "Permintaan anda tidak berjaya dihantar. Sila cuba lagi." : "The request could not be sent. Please try again."));
     }
     const message = lang === "bm"
-      ? `Permintaan sokongan berjaya dihantar kepada pasukan kami. Rujukan: ${result.reference}. Tiada e-mel pengesahan automatik dihantar kepada anda.`
+      ? `Permintaan sokongan berjaya dihantar kepada pasukan kami. Rujukan: ${result.reference}. Tiada emel pengesahan automatik dihantar kepada anda.`
       : `Your support request was sent to our team. Reference: ${result.reference}. No automatic confirmation email was sent to you.`;
     form.reset();
     fileName.textContent = lang === "bm" ? "Tiada tangkap layar dipilih" : "No screenshot selected";
     document.getElementById("formLanguage").value = lang;
     showStatus(message, true);
   } catch (error) {
-    showStatus(error.message || (lang === "bm" ? "Ralat rangkaian. Sila cuba lagi." : "Network error. Please try again."), false);
+    showStatus(error.message || (lang === "bm" ? "Masalah rangkaian berlaku. Sila cuba lagi." : "Network error. Please try again."), false);
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = lang === "bm" ? "Hantar permintaan sokongan" : "Send support request";
