@@ -149,7 +149,7 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 
 
 /* v10: shared mobile header controls row on every page */
-@media (max-width:1120px) {
+@media (max-width:1499px) {
   .site-header .container.nav {
     display:flex !important;
     flex-wrap:wrap !important;
@@ -173,13 +173,15 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
     margin-left:auto !important;
   }
   .site-header .nav-links {
+    display:none !important;
     flex:1 0 100% !important;
     width:100% !important;
     position:static !important;
   }
+  .site-header .nav-links.open { display:flex !important; }
   .site-header .nav-cta { display:none !important; }
 }
-@media (max-width:1120px) {
+@media (max-width:1499px) {
   .site-header .container.nav {
     width: min(1160px, calc(100% - 32px));
   }
@@ -462,9 +464,9 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
 
 
 /* Desktop header: keep the brand, navigation and controls on one clean row. */
-@media (min-width: 1121px) {
+@media (min-width: 1500px) {
   .site-header .container.nav {
-    width: min(1240px, calc(100% - 32px));
+    width: min(1600px, calc(100% - 48px));
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -523,7 +525,7 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
 
 /* Keep shared navigation full-width on pages with legacy page-specific wrappers. */
 .site-header .container.nav {
-  width: min(1240px, calc(100% - 32px));
+  width: min(1600px, calc(100% - 48px));
   max-width: none;
   margin-left: auto;
   margin-right: auto;
@@ -546,4 +548,4 @@ header.site-header {
   max-width: none;
 }
 
-/* Website v21: collapse desktop navigation below 1121px and prevent desktop link shrinkage. */
+/* Website v22: collapse navigation until the full desktop header has sufficient width. */
