@@ -14,7 +14,6 @@
 :root{--green:#075f34;--green2:#16834a;--lime:#78bd35;--ink:#202923;--muted:#69746d;--line:#e5ebe6;--wash:#f7faf7;--cream:#f8f7f2;--bg:var(--paper,#f7f9f7);--surface:var(--white,#fff);--text:var(--ink);--text-muted:var(--muted);--border:var(--line)}
 *{box-sizing:border-box}body{margin:0;background:#f7f9f7;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .wrap{max-width:780px;margin:0 auto;padding:26px 18px 52px}
-header{display:flex;align-items:center;gap:10px;padding:5px 0 22px;min-width:0}
 header .brand-mark{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain;border:0;background:transparent;padding:0}
 .brand-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}
 .brand-title{font-weight:800;color:var(--green);font-size:clamp(12px,3.65vw,17px);line-height:1.18;letter-spacing:.005em;overflow-wrap:anywhere}
@@ -54,8 +53,6 @@ button{border:0;border-radius:999px;padding:14px 24px;font-weight:750;font-size:
 .prototype{margin-top:16px;padding:10px 13px;background:#fff8e9;border:1px solid #f0dfb8;border-radius:12px;color:#745a24;font-size:12px}.consent{display:flex;align-items:flex-start;gap:11px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fbfcfa;font-size:13px;color:#4f5b52}.consent input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:var(--green2)}.consent a,.privacy-link{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:3px}.privacy-page{max-width:780px;margin:24px auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:22px}.privacy-page h2{margin-top:24px}.privacy-page p,.privacy-page li{color:#58645b;font-size:14px}.privacy-page .back{display:inline-block;margin-top:20px;color:var(--green);font-weight:700}
 @media(max-width:520px){
 .wrap{padding:15px 12px 32px}
-header{gap:8px;padding-bottom:18px}
-header .brand-mark{width:40px;height:40px;flex-basis:40px}
 .brand-title{font-size:clamp(11px,3.35vw,14px);letter-spacing:0}
 .brand-subtitle{font-size:clamp(7px,1.85vw,9px);letter-spacing:.025em}
 .lang{flex-shrink:0}
@@ -86,7 +83,7 @@ body{background:var(--bg);color:var(--text)}
 </head>
 <body>
 <header class="site-header"><div class="container nav">
-<a aria-label="Teman Kasih Care home" class="brand" href="index.html"><img alt="Teman Kasih Care logo" class="brand-logo" src="temankasihcare-logo.png"/><span><span class="brand-name">TEMAN KASIH CARE SERVICES</span><span class="brand-tag">BY MALAYSIANS, FOR MALAYSIANS</span></span></a>
+<a aria-label="Teman Kasih Care home" class="brand" href="index.html"><img alt="Teman Kasih Care logo" class="brand-logo" src="temankasihcare-logo.png"/><span><span class="brand-name" data-en="TEMAN KASIH CARE SERVICES" data-ms="TEMAN KASIH CARE SERVICES">TEMAN KASIH CARE SERVICES</span><span class="brand-tag" data-en="BY MALAYSIANS, FOR MALAYSIANS" data-ms="OLEH RAKYAT MALAYSIA, UNTUK RAKYAT MALAYSIA">BY MALAYSIANS, FOR MALAYSIANS</span></span></a>
 <div aria-label="Language" class="language-switch" role="group"><button class="lang-option" data-lang="en" type="button">EN</button><button class="lang-option" data-lang="ms" type="button">BM</button></div><div aria-label="Appearance" class="theme-switch" role="group"><button class="theme-option" data-theme-choice="light" type="button">Day</button><button class="theme-option" data-theme-choice="dark" type="button">Dark</button></div><button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
 <nav class="nav-links" id="mainNav"><a aria-current="page" data-bm="Utama" data-en="Home" href="index.html">Home</a><a data-bm="Mengenai Kami" data-en="About Us" href="about.html">About Us</a><a data-bm="Produk Kami" data-en="Our Products" href="products.html">Our Products</a><a data-bm="Soalan Lazim" data-en="FAQ" href="faq.html">FAQ</a><a data-bm="Hubungi Kami" data-en="Contact Us" href="contact.html">Contact Us</a></nav>
 <a class="nav-cta" data-bm="Lihat Produk" data-en="Explore Products" href="products.html">Explore Products</a></div></header>
@@ -167,7 +164,7 @@ body{background:var(--bg);color:var(--text)}
 <div><div class="brand-name" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p data-en="Malaysian software company developing practical digital applications." data-ms="Syarikat perisian Malaysia yang membangunkan aplikasi digital praktikal.">Malaysian software company developing practical digital applications.</p><p><strong data-en="By Malaysians, For Malaysians." data-ms="Oleh Rakyat Malaysia, Untuk Rakyat Malaysia.">By Malaysians, For Malaysians.</strong></p><p data-en="SSM Registration No. AS0517732-W" data-ms="No. Pendaftaran SSM: AS0517732-W">SSM Registration No. AS0517732-W</p></div>
 <div><h3 data-bm="Terokai" data-en="Explore">Explore</h3><a data-bm="Mengenai Kami" data-en="About Us" href="about.html">About Us</a><a data-bm="Produk Kami" data-en="Our Products" href="products.html">Our Products</a><a href="faq.html" data-en="Frequently Asked Questions" data-bm="Soalan Lazim">Frequently Asked Questions</a><a data-bm="Hubungi Kami" data-en="Contact Us" href="contact.html">Contact Us</a></div>
 <div><h3 data-bm="Perundangan &amp; Sokongan" data-en="Legal &amp; Support">Legal &amp; Support</h3><a href="privacy.html" data-en="Privacy Notice" data-bm="Notis Privasi">Privacy Notice</a><a href="terms.html" data-en="Terms &amp; Conditions" data-bm="Terma &amp; Syarat">Terms &amp; Conditions</a><a href="disclaimer.html" data-en="Disclaimer" data-bm="Penafian">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
-</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v20</span></div>
+</div><div class="footer-bottom"><span>© 2026 Teman Kasih Care Services. All rights reserved.</span><span>Malaysian-developed digital applications.</span><span>Website v21</span></div>
 </div></footer>
 </div>
 <script>

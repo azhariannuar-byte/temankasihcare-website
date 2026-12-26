@@ -149,7 +149,7 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 
 
 /* v10: shared mobile header controls row on every page */
-@media (max-width:768px) {
+@media (max-width:1120px) {
   .site-header .container.nav {
     display:flex !important;
     flex-wrap:wrap !important;
@@ -178,6 +178,11 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
     position:static !important;
   }
   .site-header .nav-cta { display:none !important; }
+}
+@media (max-width:1120px) {
+  .site-header .container.nav {
+    width: min(1160px, calc(100% - 32px));
+  }
 }
 @media (max-width:390px) {
   .site-header .container.nav { column-gap:6px !important; }
@@ -457,12 +462,14 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
 
 
 /* Desktop header: keep the brand, navigation and controls on one clean row. */
-@media (min-width: 769px) {
+@media (min-width: 1121px) {
   .site-header .container.nav {
+    width: min(1240px, calc(100% - 32px));
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: clamp(8px, 1vw, 16px);
+    justify-content: space-between;
+    gap: 14px;
   }
   .site-header .menu-toggle {
     display: none !important;
@@ -488,12 +495,21 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
   }
   .site-header .nav-links {
     display: flex;
-    flex: 1 1 auto;
-    min-width: 0;
-    justify-content: center;
+    flex: 0 0 auto;
     align-items: center;
-    gap: clamp(8px, 1vw, 16px);
+    justify-content: center;
+    gap: 16px;
     white-space: nowrap;
+  }
+  .site-header .lang-option,
+  .site-header .theme-option {
+    padding: 6px 9px;
+    font-size: 11px;
+    min-width: 32px;
+  }
+  .site-header .nav-cta {
+    padding: 10px 15px;
+    font-size: 12px;
   }
   .site-header .nav-links a,
   .site-header .nav-cta {
@@ -507,7 +523,7 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
 
 /* Keep shared navigation full-width on pages with legacy page-specific wrappers. */
 .site-header .container.nav {
-  width: min(1160px, calc(100% - 40px));
+  width: min(1240px, calc(100% - 32px));
   max-width: none;
   margin-left: auto;
   margin-right: auto;
@@ -529,3 +545,5 @@ header.site-header {
   width: min(1160px, calc(100% - 40px));
   max-width: none;
 }
+
+/* Website v21: collapse desktop navigation below 1121px and prevent desktop link shrinkage. */
