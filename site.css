@@ -503,3 +503,29 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
     flex: 0 0 auto;
   }
 }
+
+
+/* Keep shared navigation full-width on pages with legacy page-specific wrappers. */
+.site-header .container.nav {
+  width: min(1160px, calc(100% - 40px));
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+header.site-header {
+  display: block;
+  min-width: 0;
+  padding: 0;
+}
+.privacy-page {
+  padding: 0;
+}
+.privacy-page > .privacy-content {
+  width: min(920px, calc(100% - 40px));
+  max-width: none;
+  margin: 24px auto 0;
+}
+.privacy-page .site-footer .container {
+  width: min(1160px, calc(100% - 40px));
+  max-width: none;
+}
