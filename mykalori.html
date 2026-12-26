@@ -41,45 +41,6 @@
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
 
     .brand-logo { width:44px; height:44px; object-fit:contain; border-radius:50%; background:#fff; flex:0 0 auto; }
 
@@ -429,52 +390,15 @@
       font-weight: 600;
     }
 
-    @media (max-width: 820px) {
-      .hero-grid,
-      .grid-3,
-      .steps {
-        grid-template-columns: 1fr;
-      }
 
-      .hero {
-        padding-top: 36px;
-      }
-    }
     .menu-btn{border:1px solid var(--border);background:var(--surface);color:var(--primary);border-radius:12px;padding:9px 12px;font:700 13px inherit;cursor:pointer}
     .product-menu{display:none;max-width:1160px;margin:0 auto;padding:0 20px 14px;gap:18px;flex-wrap:wrap}
     .product-menu.open{display:flex}.product-menu a{color:var(--text);text-decoration:none;font-weight:700;font-size:13px}
-    @media(max-width:650px){
-      header .container.nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "controls controls" "links links";gap:7px 10px;padding:8px 14px 9px;min-height:0;height:auto}
-      header .brand{grid-area:brand;display:flex;align-items:center;min-width:0;width:auto;gap:9px}
-      header .brand-logo{width:40px;height:40px;flex:0 0 40px}
-      header .brand-text{min-width:0}
-      header .brand-text strong{font-size:15px;line-height:1.18;white-space:nowrap}
-      header .brand-text span{font-size:11px;line-height:1.25}
-      header .controls{grid-area:controls;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
-      header .pill-group{flex:0 0 auto;white-space:nowrap}
-      header .pill-btn{font-size:12px;padding:7px 11px!important}
-      header .menu-btn{grid-area:menu;justify-self:end;font:600 13px/1.2 inherit;white-space:nowrap;padding:10px 16px}
-      header .product-menu{grid-area:links;width:100%;padding:0 4px 8px;flex-direction:column;gap:0}
-      header .product-menu a{padding:10px 0;border-top:1px solid var(--border)}
-    }
-    @media(max-width:380px){header .brand-logo{width:36px;height:36px;flex-basis:36px}header .brand-text strong{font-size:14px}header .brand-text span{font-size:10px}header .pill-btn{padding:7px 9px!important}header .menu-btn{padding:9px 12px}}
 
-    /* Product information page header: keep branding and controls compact on phones */
-    @media(max-width:650px){
-      header .container.nav{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:9px 14px 10px;}
-      header .brand{min-width:0;width:100%;gap:9px;}
-      header .brand-logo{width:42px;height:42px;}
-      header .brand-text{min-width:0;}
-      header .brand-text strong{font-size:16px;line-height:1.2;}
-      header .brand-text span{font-size:12px;line-height:1.35;}
-      header .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;}
-      header .pill-group{flex:0 0 auto;white-space:nowrap;}
-      header .pill-btn{font-size:12px;padding:7px 10px;}
-      header .menu-btn{font:600 13px/1.2 inherit;white-space:nowrap;padding:9px 12px;}
-      header .product-menu{grid-column:1;width:100%;padding:0 4px 8px;}
-    }
+/* Product information page header: keep branding and controls compact on phones */
+
   </style>
-<link href="site.css" rel="stylesheet"/>
+<link href="site.css?v=25" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header"><div class="container nav">
@@ -490,7 +414,7 @@
 <h1 data-i18n="heroTitle">Track local Malaysian meals in seconds with AI photo scan.</h1>
 <p data-i18n="heroDesc">
             Built for everyday Malaysian food from nasi lemak to kuih. Lightweight web app with instant calorie and macro estimates, KKM reference ranges, and 4 week weight forecast.
-          </p>
+          </p><a class="button" href="https://shopee.com.my" target="_blank" rel="noopener noreferrer" data-en="Buy on Shopee (RM19.99)" data-ms="Beli di Shopee (RM19.99)">Buy on Shopee (RM19.99)</a>
 <div class="cta-row">
 <a class="btn btn-primary" data-i18n="ctaPrimary" href="https://mykalori.temankasihcare.com/" rel="noopener" target="_blank">Visit MyKalori</a>
 <a class="btn btn-secondary" data-i18n="ctaSecondary" href="contact.html?product=MyKalori">Contact Support</a>
@@ -501,7 +425,7 @@
 </div>
 <div aria-label="MyKalori interface preview" class="preview-card">
 <div class="preview-top">
-<span class="preview-title">MyKalori v2.68</span>
+<span class="preview-title">MyKalori</span>
 <span class="preview-tag" data-i18n="previewTag">TKC License Active</span>
 </div>
 <div class="stat-box">
@@ -594,7 +518,7 @@
 <div><div class="brand-name" data-en="TEMAN KASIH CARE SERVICES" data-ms="TEMAN KASIH CARE SERVICES" style="color:#fff">TEMAN KASIH CARE SERVICES</div><p data-en="Malaysian software company developing practical digital applications." data-ms="Syarikat perisian Malaysia yang membangunkan aplikasi digital praktikal.">Malaysian software company developing practical digital applications.</p><p><strong data-en="By Malaysians, For Malaysians." data-ms="Oleh Rakyat Malaysia, Untuk Rakyat Malaysia.">By Malaysians, For Malaysians.</strong></p><p data-en="SSM Registration No. AS0517732-W" data-ms="No. Pendaftaran SSM: AS0517732-W">SSM Registration No. AS0517732-W</p></div>
 <div><h3 data-en="Explore" data-ms="Terokai">Explore</h3><a data-en="About Us" data-ms="Mengenai Kami" href="about.html">About Us</a><a data-en="Our Products" data-ms="Produk Kami" href="products.html">Our Products</a><a data-en="Frequently Asked Questions" data-ms="Soalan Lazim" href="faq.html">Frequently Asked Questions</a><a data-en="Contact Us" data-ms="Hubungi Kami" href="contact.html">Contact Us</a></div>
 <div><h3 data-en="Legal &amp; Support" data-ms="Perundangan &amp; Sokongan">Legal &amp; Support</h3><a data-en="Privacy Notice" data-ms="Notis Privasi" href="privacy.html">Privacy Notice</a><a data-en="Terms &amp; Conditions" data-ms="Terma &amp; Syarat" href="terms.html">Terms &amp; Conditions</a><a data-en="Disclaimer" data-ms="Penafian" href="disclaimer.html">Disclaimer</a><a href="mailto:support@temankasihcare.com">support@temankasihcare.com</a></div>
-</div><div class="footer-bottom"><span data-en="© 2026 Teman Kasih Care Services. All rights reserved." data-ms="© 2026 Teman Kasih Care Services. Hak cipta terpelihara.">© 2026 Teman Kasih Care Services. All rights reserved.</span><span data-en="Malaysian-developed digital applications." data-ms="Aplikasi digital yang dibangunkan di Malaysia.">Malaysian-developed digital applications.</span><span>Website v22</span></div>
+</div><div class="footer-bottom"><span data-en="© 2026 Teman Kasih Care Services. All rights reserved." data-ms="© 2026 Teman Kasih Care Services. Hak cipta terpelihara.">© 2026 Teman Kasih Care Services. All rights reserved.</span><span data-en="Malaysian-developed digital applications." data-ms="Aplikasi digital yang dibangunkan di Malaysia.">Malaysian-developed digital applications.</span><span>Website v25</span></div>
 </div></footer>
 <script>
     const copy = {
@@ -715,6 +639,6 @@
 
     })();
   </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="site.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="site.js?v=25"></script>
 </body>
 </html>

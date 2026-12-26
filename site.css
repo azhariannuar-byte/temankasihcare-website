@@ -88,110 +88,6 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,68p
 [data-theme="dark"] .theme-switch{background:#17271e;border-color:#344b3d}[data-theme="dark"] .theme-option{color:#b9c8bf}[data-theme="dark"] .theme-option.active{background:#17633c;color:#fff}
 @media(max-width:650px){.visual-row-three{margin-right:-3px}.visual-row-three .visual-tile{flex-basis:78%;padding:15px}.visual-row-three .visual-tile strong{font-size:17px}.visual-row-three .visual-tile span{font-size:12px}}
 
-/* Header alignment correction: compact, consistent mobile banner */
-.site-header .nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:clamp(8px,1.5vw,18px);}
-.site-header .brand{flex:1 1 auto;min-width:0;max-width:390px;}
-.site-header .brand>span{min-width:0;}
-.site-header .brand-name{font-size:clamp(11px,1.15vw,13px);line-height:1.25;white-space:normal;}
-.site-header .brand-tag{font-size:clamp(8px,.9vw,10px);line-height:1.35;}
-.site-header .language-switch,.site-header .theme-switch{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;}
-.site-header .lang-option,.site-header .theme-option{appearance:none!important;border:0!important;background:transparent!important;color:#68766c;border-radius:999px;padding:8px 11px;font:700 12px/1.2 "Plus Jakarta Sans",sans-serif;cursor:pointer;min-width:38px;}
-.site-header .lang-option.active,.site-header .theme-option.active{background:#145b39!important;color:#fff!important;}
-.site-header .menu-toggle{display:block;flex:0 0 auto;white-space:nowrap;}
-@media(max-width:650px){
- .site-header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "language theme" "links links";gap:8px 10px;padding:9px 0 10px;min-height:0;}
- .site-header .brand{grid-area:brand;max-width:none;gap:9px;}
- .site-header .brand-logo{width:42px;height:42px;}
- .site-header .brand-name{font-size:11px;letter-spacing:.025em;line-height:1.2;}
- .site-header .brand-tag{font-size:8px;letter-spacing:.055em;line-height:1.25;margin-top:2px;}
- .site-header .menu-toggle{grid-area:menu;padding:9px 13px;font-size:13px;}
- .site-header .language-switch{grid-area:language;justify-self:start;margin:0;}
- .site-header .theme-switch{grid-area:theme;justify-self:end;}
- .site-header .lang-option,.site-header .theme-option{padding:8px 12px;font-size:12px;}
- .site-header .nav-links{grid-area:links;position:static;display:none;width:100%;padding:8px 12px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;}
- .site-header .nav-links.open{display:flex;}
- [data-theme="dark"] .site-header .nav-links{background:#131f19;}
-}
-
-/* v5: consistent compact mobile header across company pages */
-@media (max-width:650px){
-  .site-header .container.nav{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:
-      "brand menu"
-      "language theme"
-      "links links";
-    align-items:center;
-    gap:7px 10px;
-    min-height:0;
-    padding:8px 0 9px;
-  }
-  .site-header .brand{grid-area:brand;display:flex;align-items:center;gap:9px;min-width:0;max-width:none}
-  .site-header .brand-logo{width:40px;height:40px;flex:0 0 40px}
-  .site-header .brand>span{display:flex;flex-direction:column;min-width:0}
-  .site-header .brand-name{font-size:12px;line-height:1.18;letter-spacing:.01em;white-space:normal}
-  .site-header .brand-tag{font-size:8px;line-height:1.2;letter-spacing:.025em;margin-top:2px}
-  .site-header .menu-toggle{grid-area:menu;display:inline-flex;align-items:center;justify-content:center;min-width:94px;padding:10px 16px;font-size:13px;line-height:1.1}
-  .site-header .language-switch{grid-area:language;justify-self:start;margin:0}
-  .site-header .theme-switch{grid-area:theme;justify-self:end}
-  .site-header .lang-option,.site-header .theme-option{padding:7px 11px;font-size:12px;line-height:1.1}
-  .site-header .nav-links{grid-area:links;position:static;display:none;width:100%;margin-top:2px;padding:7px 12px 10px;border:1px solid var(--line);border-radius:14px;background:#fff}
-  .site-header .nav-links.open{display:flex}
-}
-@media(max-width:380px){
-  .site-header .brand-name{font-size:11px}
-  .site-header .brand-tag{font-size:7px}
-  .site-header .brand-logo{width:36px;height:36px;flex-basis:36px}
-  .site-header .menu-toggle{min-width:82px;padding:9px 12px}
-  .site-header .lang-option,.site-header .theme-option{padding:7px 9px}
-}
-
-
-/* v10: shared mobile header controls row on every page */
-@media (max-width:1499px) {
-  .site-header .container.nav {
-    display:flex !important;
-    flex-wrap:wrap !important;
-    align-items:center !important;
-    justify-content:flex-start !important;
-    column-gap:8px !important;
-    row-gap:8px !important;
-    min-height:0 !important;
-  }
-  .site-header .brand {
-    flex:1 0 100% !important;
-    width:100% !important;
-  }
-  .site-header .language-switch,
-  .site-header .theme-switch,
-  .site-header .menu-toggle {
-    flex:0 0 auto !important;
-    margin:0 !important;
-  }
-  .site-header .menu-toggle {
-    margin-left:auto !important;
-  }
-  .site-header .nav-links {
-    display:none !important;
-    flex:1 0 100% !important;
-    width:100% !important;
-    position:static !important;
-  }
-  .site-header .nav-links.open { display:flex !important; }
-  .site-header .nav-cta { display:none !important; }
-}
-@media (max-width:1499px) {
-  .site-header .container.nav {
-    width: min(1160px, calc(100% - 32px));
-  }
-}
-@media (max-width:390px) {
-  .site-header .container.nav { column-gap:6px !important; }
-  .site-header .lang-option,.site-header .theme-option { padding:7px 8px !important; }
-  .site-header .menu-toggle { padding:8px 10px !important; }
-}
-
 /* Zero-API guided support widget */
 .tkc-chat-launcher{position:fixed;right:20px;bottom:20px;z-index:900;display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border:1px solid var(--green-dark);border-radius:999px;background:var(--green-dark);color:#fff;font:800 13px/1.2 "Plus Jakarta Sans",Inter,system-ui,sans-serif;box-shadow:0 8px 26px rgba(10,40,26,.24);cursor:pointer;transition:transform .18s,box-shadow .18s}
 .tkc-chat-launcher:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(10,40,26,.3)}
@@ -462,90 +358,50 @@ body[data-theme="dark"] .privacy-page .warning-box strong {
   font-weight: 700;
 }
 
-
-/* Desktop header: keep the brand, navigation and controls on one clean row. */
-@media (min-width: 1500px) {
+/* Website v25: single source of truth for responsive site header. */
+@media (max-width: 1359px) {
   .site-header .container.nav {
-    width: min(1600px, calc(100% - 48px));
-    display: flex;
-    flex-wrap: nowrap;
+    width: min(1160px, calc(100% - 32px));
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand language theme" "menu menu menu" "links links links";
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 8px 10px;
+    padding: 10px 0;
   }
-  .site-header .menu-toggle {
-    display: none !important;
-  }
-  .site-header .brand {
-    flex: 0 0 auto;
-    max-width: none;
-    min-width: max-content;
-  }
-  .site-header .brand > span {
-    flex: 0 0 auto;
-    min-width: max-content;
-  }
-  .site-header .brand-name,
-  .site-header .brand-tag {
-    display: block;
-    white-space: nowrap;
-    text-align: left;
-  }
-  .site-header .language-switch,
-  .site-header .theme-switch {
-    flex: 0 0 auto;
-  }
+  .site-header .brand { grid-area: brand; min-width: 0; max-width: none; }
+  .site-header .language-switch { grid-area: language; display: inline-flex !important; justify-self: end; flex: 0 0 auto; }
+  .site-header .theme-switch { grid-area: theme; display: inline-flex !important; justify-self: end; flex: 0 0 auto; }
+  .site-header .menu-toggle { grid-area: menu; display: inline-flex !important; justify-self: start; align-items: center; }
   .site-header .nav-links {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    white-space: nowrap;
+    grid-area: links; display: none !important; flex-direction: column;
+    align-items: stretch; gap: 0; width: 100%; padding: 8px 12px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+    white-space: normal;
   }
-  .site-header .lang-option,
-  .site-header .theme-option {
-    padding: 6px 9px;
-    font-size: 11px;
-    min-width: 32px;
+  .site-header .nav-links.open { display: flex !important; }
+  .site-header .nav-links a { padding: 10px 4px; border-bottom: 1px solid var(--line); white-space: normal; }
+  .site-header .nav-links a:last-child { border-bottom: 0; }
+  .site-header .nav-cta { display: none !important; }
+  [data-theme="dark"] .site-header .nav-links { background: #131f19; }
+}
+@media (min-width: 1360px) {
+  .site-header .container.nav {
+    width: min(1440px, calc(100% - 48px));
+    display: flex; flex-wrap: nowrap; align-items: center;
+    justify-content: space-between; gap: 16px;
   }
-  .site-header .nav-cta {
-    padding: 10px 15px;
-    font-size: 12px;
+  .site-header .menu-toggle { display: none !important; }
+  .site-header .brand { flex: 0 0 auto; min-width: max-content; max-width: none; }
+  .site-header .language-switch, .site-header .theme-switch {
+    display: inline-flex !important; flex: 0 0 auto; gap: 2px; padding: 3px;
   }
-  .site-header .nav-links a,
-  .site-header .nav-cta {
-    white-space: nowrap;
+  .site-header .lang-option, .site-header .theme-option {
+    padding: 6px 10px !important; font-size: 11px !important;
+    min-width: 34px !important; line-height: 1.2 !important;
   }
-  .site-header .nav-cta {
-    flex: 0 0 auto;
-  }
+  .site-header .nav-links { display: flex !important; flex: 0 0 auto; align-items: center; gap: 18px; white-space: nowrap; }
+  .site-header .nav-links a { white-space: nowrap; }
+  .site-header .nav-cta { display: inline-flex !important; flex: 0 0 auto; padding: 10px 16px !important; font-size: 12px !important; white-space: nowrap; }
 }
-
-
-/* Keep shared navigation full-width on pages with legacy page-specific wrappers. */
-.site-header .container.nav {
-  width: min(1600px, calc(100% - 48px));
-  max-width: none;
-  margin-left: auto;
-  margin-right: auto;
-}
-header.site-header {
-  display: block;
-  min-width: 0;
-  padding: 0;
-}
-.privacy-page {
-  padding: 0;
-}
-.privacy-page > .privacy-content {
-  width: min(920px, calc(100% - 40px));
-  max-width: none;
-  margin: 24px auto 0;
-}
-.privacy-page .site-footer .container {
-  width: min(1160px, calc(100% - 40px));
-  max-width: none;
-}
-
-/* Website v22: collapse navigation until the full desktop header has sufficient width. */
